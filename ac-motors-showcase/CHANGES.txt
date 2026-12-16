@@ -1,16 +1,20 @@
-Build 21 went in as the showcase, as one file.
+Build 21 went in as the showcase. The author's fast-load was kept, and the three heavy blocks were moved out of the HTML because on githack page 1 did not paint until the whole file had arrived.
 
-File: SJG_ACMotors_Showcase_20261217_0917.html, copied byte for byte to ac-motors-showcase/index.html (1,381,631 bytes).
+File that went in: SJG_ACMotors_Showcase_20261217_0917.html, Build 21, 1,381,631 bytes.
 
-Kept as the author wrote them:
-- The fast-load. Page 1 runs from the pages script. The Three.js block, the postprocessing block, and the workshop scene stay in the HTML as <script type="text/plain" class="sc3d"> and are started after the first paint by the small script at the end of the file. That split into three.r128.js, three-addons.js, and motor-scene.js was not re-applied.
+What was kept, unchanged:
 - The DRAFT banner: "DRAFT – NOT FOR CONSTRUCTION · SJG PRIVATE · Ray to sign · All values TBC".
 - The page label, still built as "Page " + page + " of " + total, which shows "Page 1 of 6".
-- The author's "Loading 3D motor…" note and the author's favicon.
+- The author's note "Loading 3D motor…" and the author's favicon.
+- The author's start order: two animation frames, then a short wait, then one block at a time. When the last block finishes it still sets window.__sc3dReady and calls window.__scOn3d.
+- On the rest of the site: the product card, the product page, and the note "Not yet built for mobile. Best viewed on a PC in Chrome."
 
-Removed, because this build does not use them:
-- ac-motors-showcase/three.r128.js
-- ac-motors-showcase/three-addons.js
-- ac-motors-showcase/motor-scene.js
+Why the split was re-applied:
+Build 21 was timed on githack with the 3D still inside the HTML (script type text/plain). The browser did not paint page 1 until that download finished. First paint of page 1 was 20.4 s, and the document's last byte arrived at 19.5 s. The 3D scene was ready at 21.5 s, only about 2 s after the file arrived. So the wait was the size of the HTML, not the motor code.
 
-Left alone on the rest of the site: the product card, the product page, and the note "Not yet built for mobile. Best viewed on a PC in Chrome."
+What was split out, verbatim, into ac-motors-showcase/:
+- three.r128.js — Three.js r128. The block that starts with the Three.js license ("Copyright 2010-2021 Three.js Authors") and ends with Object.defineProperty(t,"__esModule",{value:!0})}));
+- three-addons.js — CopyShader, LuminosityHighPassShader, EffectComposer, Pass, RenderPass, ShaderPass, MaskPass, ClearMaskPass, UnrealBloomPass.
+- motor-scene.js — the workshop scene, from "const renderer=new THREE.WebGLRenderer" through loop();
+
+The head preloads those three. The small script at the end of index.html loads them in that order after the first paint. Nothing else was taken out of Build 21.
