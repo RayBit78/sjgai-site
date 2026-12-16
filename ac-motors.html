@@ -38,8 +38,11 @@
       <figcaption>The workshop view, from the showcase.</figcaption>
     </figure>
     <p class="note">Preview. Draft training material, not for construction. Figures marked TBC in the showcase are not confirmed.</p>
-    <div class="preview-frame">
-      <iframe src="ac-motors-showcase/" title="AC Motors Showcase interactive preview"></iframe>
+    <div class="preview-frame" id="previewFrame">
+      <button type="button" class="preview-poster" id="previewPoster">
+        <img src="ac-motors-thumb.jpg" width="1280" height="720" alt="Cutaway of a TECO Te3 motor in the AC Motors Showcase, with the starter and isolator beside it.">
+      </button>
+      <iframe data-src="ac-motors-showcase/" title="AC Motors Showcase interactive preview" loading="lazy"></iframe>
     </div>
     <p>The frame above is the live preview. Try the preview opens the same showcase on its own page.</p>
   </section>
@@ -50,5 +53,28 @@
   <p>This website is run by SJG AI PTY LTD, ACN 703 594 138. Long Haul Notes and RedPen Pro are SJG Media products.</p>
   <p>&copy; 2026 SJG AI PTY LTD</p>
 </footer>
+<script>
+(function(){
+  var frame=document.getElementById('previewFrame');
+  var poster=document.getElementById('previewPoster');
+  var iframe=frame.querySelector('iframe');
+  var started=false;
+  function start(){
+    if(started) return;
+    started=true;
+    iframe.addEventListener('load', function(){ frame.classList.add('is-live'); });
+    iframe.src=iframe.getAttribute('data-src');
+  }
+  poster.addEventListener('click', start);
+  function arm(){
+    if(!('IntersectionObserver' in window)){ start(); return; }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ start(); io.disconnect(); } });
+    }, {rootMargin:'160px'});
+    io.observe(frame);
+  }
+  requestAnimationFrame(function(){ requestAnimationFrame(arm); });
+})();
+</script>
 </body>
 </html>
