@@ -172,6 +172,50 @@
     line-height: 1.2;
   }
   a.game-card-link:hover .play-free { background: #162a22; }
+  .game-card-body h3:has(+ .game-card-line) { margin-bottom: .35rem; }
+  .game-card-line { margin: 0 0 .9rem; font-size: 1rem; line-height: 1.45; }
+  .mobile-note {
+    margin: 0;
+    padding: .8rem .95rem;
+    background: #faf8f3;
+    color: #3a2a10;
+    border: 1px solid var(--gold);
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.4;
+  }
+  .game-card .mobile-note { border: 0; border-bottom: 1px solid var(--gold); }
+  .mobile-note strong { color: var(--green); }
+  .preview-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .75rem;
+    margin: .35rem 0 1.15rem;
+  }
+  .preview-actions .btn { align-self: flex-start; }
+  @media (min-width: 720px) {
+    .preview-actions { flex-direction: row; align-items: center; }
+    .preview-actions .mobile-note { flex: 1; }
+  }
+  @media (max-width: 640px) {
+    .mobile-note { font-size: 1.08rem; padding: .95rem 1rem; }
+  }
+  .preview-frame {
+    margin: 1.25rem 0 0;
+    border: 1px solid var(--green);
+    background: #000;
+    height: 70vh;
+    min-height: 26rem;
+  }
+  .preview-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+  @media (min-width: 900px) {
+    .preview-frame {
+      width: min(92vw, 70rem);
+      margin-left: calc(50% - min(46vw, 35rem));
+      height: min(78vh, 44rem);
+    }
+  }
   @media (min-width: 640px) {
     .wordmark { font-size: 4.25rem; }
     body { font-size: 1.125rem; }
