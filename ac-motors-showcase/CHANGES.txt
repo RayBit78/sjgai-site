@@ -18,3 +18,45 @@ What was split out, verbatim, into ac-motors-showcase/:
 - motor-scene.js — the workshop scene, from "const renderer=new THREE.WebGLRenderer" through loop();
 
 The head preloads those three. The small script at the end of index.html loads them in that order after the first paint. Nothing else was taken out of Build 21.
+
+---
+
+Separate entry: "Move motor" hint on the 3D workshop view. Added only in ac-motors-showcase/index.html. The DRAFT banner, the "Page 1 of 6" label, and the fast-load split were not changed. Show once per page load, only when the workshop is on screen and the 3D is ready. Fade out and remove on the first pointerdown or wheel on the 3D canvas, or after 8 seconds.
+
+CSS, added at the end of the style block:
+
+#moveHint{position:fixed;left:50%;bottom:92px;z-index:5;display:flex;align-items:center;gap:8px;margin:0;padding:7px 14px;border-radius:999px;background:rgba(8,14,18,.78);color:#ffe600;border:1px solid rgba(255,230,0,.55);box-shadow:0 4px 14px rgba(0,0,0,.35);font:600 14px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;letter-spacing:.02em;pointer-events:none;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(6px);transition:opacity .4s ease,transform .4s ease,visibility .4s ease}
+body.scOn.workshop #moveHint.in{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translateX(-50%) translateY(6px)}
+
+HTML, added directly after the loading note div:
+
+<div id="moveHint" role="status" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 1.6v12.8M1.6 8h12.8M8 1.6L6.2 3.4M8 1.6l1.8 1.8M8 14.4L6.2 12.6M8 14.4l1.8-1.8M1.6 8l1.8-1.8M1.6 8l1.8 1.8M14.4 8l-1.8-1.8M14.4 8l-1.8 1.8"/></svg>Move motor</div>
+
+Script, added as its own script block immediately after the pages script:
+
+<script>
+(function(){
+  var hint=document.getElementById('moveHint'), cvs=document.getElementById('c');
+  if(!hint||!cvs) return;
+  var armed=false, gone=false, timer=0;
+  function dismiss(){
+    if(gone||!armed) return;
+    gone=true; clearTimeout(timer); hint.classList.add('out');
+    setTimeout(function(){ if(hint.parentNode) hint.parentNode.removeChild(hint); }, 420);
+  }
+  function maybeShow(){
+    if(gone||armed||!window.__sc3dReady) return;
+    if(!document.body.classList.contains('workshop')) return;
+    armed=true; hint.hidden=false; requestAnimationFrame(function(){ hint.classList.add('in'); });
+    timer=setTimeout(dismiss, 8000);
+  }
+  cvs.addEventListener('pointerdown', dismiss);
+  cvs.addEventListener('wheel', dismiss, {passive:true});
+  new MutationObserver(maybeShow).observe(document.body, {attributes:true, attributeFilter:['class']});
+  var prev=window.__scOn3d;
+  window.__scOn3d=function(){ if(typeof prev==='function') prev(); maybeShow(); };
+  if(window.__sc3dReady) maybeShow();
+})();
+</script>
+

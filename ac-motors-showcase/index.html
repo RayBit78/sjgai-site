@@ -326,6 +326,9 @@ body.scOn.workshop #scWhite{display:block}
 #sc3dNote{position:fixed;right:14px;bottom:74px;z-index:19;background:#184E57;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #sc3dNote[hidden]{display:none}
 body.scOn.workshop #sc3dNote{right:auto;left:50%;top:45%;bottom:auto;transform:translate(-50%,-50%);font-size:16px;padding:12px 20px}
+#moveHint{position:fixed;left:50%;bottom:92px;z-index:5;display:flex;align-items:center;gap:8px;margin:0;padding:7px 14px;border-radius:999px;background:rgba(8,14,18,.78);color:#ffe600;border:1px solid rgba(255,230,0,.55);box-shadow:0 4px 14px rgba(0,0,0,.35);font:600 14px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;letter-spacing:.02em;pointer-events:none;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(6px);transition:opacity .4s ease,transform .4s ease,visibility .4s ease}
+body.scOn.workshop #moveHint.in{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translateX(-50%) translateY(6px)}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23184E57'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%235fd36b'/%3E%3C/svg%3E">
 <link rel="preload" href="three.r128.js" as="script">
@@ -2062,6 +2065,7 @@ body.scOn.workshop #sc3dNote{right:auto;left:50%;top:45%;bottom:auto;transform:t
 </script>
 <div id="scBanner" data-t="UI-BANNER-01.text"></div>
 <div id="sc3dNote" role="status" data-t="UI-LOAD3D-01.text"></div>
+<div id="moveHint" role="status" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 1.6v12.8M1.6 8h12.8M8 1.6L6.2 3.4M8 1.6l1.8 1.8M8 14.4L6.2 12.6M8 14.4l1.8-1.8M1.6 8l1.8-1.8M1.6 8l1.8 1.8M14.4 8l-1.8-1.8M14.4 8l-1.8 1.8"/></svg>Move motor</div>
 <button id="scWhite" aria-pressed="false" data-title="UI-WHITEROOM-01.tip"></button>
 <button id="scShowTab" data-t="UI-NAV-01.info_show" data-title="UI-NAV-01.info_tip"></button>
 <div id="stripBar"><b id="sbNo"></b><span id="sbTxt"></span><span class="sbB"><button id="sbPrev" data-t="SIM-MARKUP-01.prev"></button><button id="sbNext" data-t="SIM-MARKUP-01.next"></button></span></div>
@@ -3131,6 +3135,30 @@ body.scOn.workshop #sc3dNote{right:auto;left:50%;top:45%;bottom:auto;transform:t
   window.__scOn3d=()=>{ note3d.hidden=true; const p=page; dolIn=false; show(p); if(q.has('start')&&startPg===4&&WS()) WS().act('start'); };
   if(window.__sc3dReady) window.__scOn3d();
   if(startPg===7){ if(q.has('fault')) tFault=true; if(q.has('test')) setTest(q.get('test')); else if(tFault) setTest(tSel); }
+})();
+</script>
+<script>
+(function(){
+  var hint=document.getElementById('moveHint'), cvs=document.getElementById('c');
+  if(!hint||!cvs) return;
+  var armed=false, gone=false, timer=0;
+  function dismiss(){
+    if(gone||!armed) return;
+    gone=true; clearTimeout(timer); hint.classList.add('out');
+    setTimeout(function(){ if(hint.parentNode) hint.parentNode.removeChild(hint); }, 420);
+  }
+  function maybeShow(){
+    if(gone||armed||!window.__sc3dReady) return;
+    if(!document.body.classList.contains('workshop')) return;
+    armed=true; hint.hidden=false; requestAnimationFrame(function(){ hint.classList.add('in'); });
+    timer=setTimeout(dismiss, 8000);
+  }
+  cvs.addEventListener('pointerdown', dismiss);
+  cvs.addEventListener('wheel', dismiss, {passive:true});
+  new MutationObserver(maybeShow).observe(document.body, {attributes:true, attributeFilter:['class']});
+  var prev=window.__scOn3d;
+  window.__scOn3d=function(){ if(typeof prev==='function') prev(); maybeShow(); };
+  if(window.__sc3dReady) maybeShow();
 })();
 </script>
 <!-- Three.js r128 (npm three@0.128.0, MIT licence) bundled inline so the file has no outside links (SJG SIM standard). Replaces the cdnjs link. -->
