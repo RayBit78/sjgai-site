@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AC Motors Showcase | SJG AI</title>
+<meta name="description" content="AC Motors Showcase is an interactive training preview of a TECO Te3 11 kW, 415 V AC motor, made by SJG AI. Not yet built for mobile. Best viewed on a PC in Chrome.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath fill='none' stroke='%23b8975a' stroke-width='1.75' stroke-linecap='round' d='M21.2 9.4C20 7.8 18.1 6.9 15.6 6.9 12.2 6.9 9.8 8.8 9.8 11.4c0 5 11.8 3.1 11.8 8.8 0 3.1-2.7 5.4-6.7 5.4-2.9 0-5.3-1.2-6.6-3.3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 class="wordmark"><a class="wordmark-link" href="index.html">SJG AI</a></h1>
+  <hr class="wordmark-rule">
+  <p class="tag">AI tools, apps and software for trades and business.</p>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Apps</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="ac-motors">
+    <h2>AC Motors Showcase</h2>
+    <p class="one-liner">An interactive training look at a TECO Te3 11 kW, 415 V AC motor.</p>
+    <div class="preview-actions">
+      <p class="mobile-note"><strong>Not yet built for mobile.</strong> Best viewed on a PC in Chrome.</p>
+      <a class="btn" href="ac-motors-showcase/">Try the preview</a>
+    </div>
+    <p>SJG AI made this showcase. It walks through one sine wave, a three-phase supply and the rotating field, then the motor itself: the nameplate, a direct-on-line start, the motor running, and a look inside. The user can drag to turn the motor and use the controls on each page. No sign-up and no download.</p>
+    <figure class="shot shot-wide">
+      <img src="ac-motors-thumb.jpg" width="1280" height="720" alt="Cutaway of a TECO Te3 motor in the AC Motors Showcase, with the starter and isolator beside it.">
+      <figcaption>The workshop view, from the showcase.</figcaption>
+    </figure>
+    <p class="note">Preview. Draft training material, not for construction. Figures marked TBC in the showcase are not confirmed.</p>
+    <div class="preview-frame" id="previewFrame">
+      <button type="button" class="preview-poster" id="previewPoster">
+        <img src="ac-motors-thumb.jpg" width="1280" height="720" alt="Cutaway of a TECO Te3 motor in the AC Motors Showcase, with the starter and isolator beside it.">
+      </button>
+      <iframe data-src="ac-motors-showcase/" title="AC Motors Showcase interactive preview" loading="lazy"></iframe>
+    </div>
+    <p>The frame above is the live preview. Try the preview opens the same showcase on its own page.</p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>SJG AI PTY LTD</strong>, ACN 703 594 138</p>
+  <p>This website is run by SJG AI PTY LTD, ACN 703 594 138. Long Haul Notes and RedPen Pro are SJG Media products.</p>
+  <p>&copy; 2026 SJG AI PTY LTD</p>
+</footer>
+<script>
+(function(){
+  var frame=document.getElementById('previewFrame');
+  var poster=document.getElementById('previewPoster');
+  var iframe=frame.querySelector('iframe');
+  var started=false;
+  function start(){
+    if(started) return;
+    started=true;
+    iframe.addEventListener('load', function(){ frame.classList.add('is-live'); });
+    iframe.src=iframe.getAttribute('data-src');
+  }
+  poster.addEventListener('click', start);
+  function arm(){
+    if(!('IntersectionObserver' in window)){ start(); return; }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ start(); io.disconnect(); } });
+    }, {rootMargin:'160px'});
+    io.observe(frame);
+  }
+  requestAnimationFrame(function(){ requestAnimationFrame(arm); });
+})();
+</script>
+</body>
+</html>

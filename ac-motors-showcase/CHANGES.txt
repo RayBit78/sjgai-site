@@ -1,0 +1,62 @@
+Build 21 went in as the showcase. The author's fast-load was kept, and the three heavy blocks were moved out of the HTML because on githack page 1 did not paint until the whole file had arrived.
+
+File that went in: SJG_ACMotors_Showcase_20261217_0917.html, Build 21, 1,381,631 bytes.
+
+What was kept, unchanged:
+- The DRAFT banner: "DRAFT – NOT FOR CONSTRUCTION · SJG PRIVATE · Ray to sign · All values TBC".
+- The page label, still built as "Page " + page + " of " + total, which shows "Page 1 of 6".
+- The author's note "Loading 3D motor…" and the author's favicon.
+- The author's start order: two animation frames, then a short wait, then one block at a time. When the last block finishes it still sets window.__sc3dReady and calls window.__scOn3d.
+- On the rest of the site: the product card, the product page, and the note "Not yet built for mobile. Best viewed on a PC in Chrome."
+
+Why the split was re-applied:
+Build 21 was timed on githack with the 3D still inside the HTML (script type text/plain). The browser did not paint page 1 until that download finished. First paint of page 1 was 20.4 s, and the document's last byte arrived at 19.5 s. The 3D scene was ready at 21.5 s, only about 2 s after the file arrived. So the wait was the size of the HTML, not the motor code.
+
+What was split out, verbatim, into ac-motors-showcase/:
+- three.r128.js — Three.js r128. The block that starts with the Three.js license ("Copyright 2010-2021 Three.js Authors") and ends with Object.defineProperty(t,"__esModule",{value:!0})}));
+- three-addons.js — CopyShader, LuminosityHighPassShader, EffectComposer, Pass, RenderPass, ShaderPass, MaskPass, ClearMaskPass, UnrealBloomPass.
+- motor-scene.js — the workshop scene, from "const renderer=new THREE.WebGLRenderer" through loop();
+
+The head preloads those three. The small script at the end of index.html loads them in that order after the first paint. Nothing else was taken out of Build 21.
+
+---
+
+Separate entry: "Move motor" hint on the 3D workshop view. Added only in ac-motors-showcase/index.html. The DRAFT banner, the "Page 1 of 6" label, and the fast-load split were not changed. Show once per page load, only when the workshop is on screen and the 3D is ready. Fade out and remove on the first pointerdown or wheel on the 3D canvas, or after 8 seconds.
+
+CSS, added at the end of the style block:
+
+#moveHint{position:fixed;left:50%;bottom:92px;z-index:5;display:flex;align-items:center;gap:8px;margin:0;padding:7px 14px;border-radius:999px;background:rgba(8,14,18,.78);color:#ffe600;border:1px solid rgba(255,230,0,.55);box-shadow:0 4px 14px rgba(0,0,0,.35);font:600 14px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;letter-spacing:.02em;pointer-events:none;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(6px);transition:opacity .4s ease,transform .4s ease,visibility .4s ease}
+body.scOn.workshop #moveHint.in{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translateX(-50%) translateY(6px)}
+
+HTML, added directly after the loading note div:
+
+<div id="moveHint" role="status" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 1.6v12.8M1.6 8h12.8M8 1.6L6.2 3.4M8 1.6l1.8 1.8M8 14.4L6.2 12.6M8 14.4l1.8-1.8M1.6 8l1.8-1.8M1.6 8l1.8 1.8M14.4 8l-1.8-1.8M14.4 8l-1.8 1.8"/></svg>Move motor</div>
+
+Script, added as its own script block immediately after the pages script:
+
+<script>
+(function(){
+  var hint=document.getElementById('moveHint'), cvs=document.getElementById('c');
+  if(!hint||!cvs) return;
+  var armed=false, gone=false, timer=0;
+  function dismiss(){
+    if(gone||!armed) return;
+    gone=true; clearTimeout(timer); hint.classList.add('out');
+    setTimeout(function(){ if(hint.parentNode) hint.parentNode.removeChild(hint); }, 420);
+  }
+  function maybeShow(){
+    if(gone||armed||!window.__sc3dReady) return;
+    if(!document.body.classList.contains('workshop')) return;
+    armed=true; hint.hidden=false; requestAnimationFrame(function(){ hint.classList.add('in'); });
+    timer=setTimeout(dismiss, 8000);
+  }
+  cvs.addEventListener('pointerdown', dismiss);
+  cvs.addEventListener('wheel', dismiss, {passive:true});
+  new MutationObserver(maybeShow).observe(document.body, {attributes:true, attributeFilter:['class']});
+  var prev=window.__scOn3d;
+  window.__scOn3d=function(){ if(typeof prev==='function') prev(); maybeShow(); };
+  if(window.__sc3dReady) maybeShow();
+})();
+</script>
+
