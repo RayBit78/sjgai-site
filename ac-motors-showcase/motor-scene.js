@@ -1,4 +1,3 @@
-
 {
 const $=id=>document.getElementById(id);
 const canvas=$('c'), status=$('status');
@@ -274,7 +273,7 @@ function buildTargets(){}
 const PH=[{n:'U',c:'#d8342c',h:0xd8342c},{n:'W',c:'#2a6fdb',h:0x2a6fdb},{n:'V',c:'#f2f2f2',h:0xf2f2f2}]; // showcase Build 10: pack order U, W, V
 const dimC=new THREE.Color(0x2a2a2a), tmpC=new THREE.Color();
 let wt=0, rotAng=0, lastNow=performance.now(), paused=false, scrubbing=false;
-function shiftT(d){ wt+=d; const R=window.__scRun; rotAng+=d*(R?(1-R.s)/R.pp:(1-SLIP))*spd*(window.__scRev?-1:1); } // showcase: phase reversal; page 5 rotor follows pole count and slip
+function shiftT(d){ wt+=d; const R=window.__scRun; rotAng+=d*(R?(1-(R.sv!=null?R.sv:R.s))/R.pp:(1-SLIP))*spd*(window.__scRev?-1:1); } // showcase: phase reversal; page 5 rotor follows pole count and slip
 $('pB').onclick=()=>{paused=!paused; $('pB').textContent=paused?'Play':'Pause';};
 $('bkB').onclick=()=>{paused=true;$('pB').textContent='Play';shiftT(-15*Math.PI/180);};
 $('fwB').onclick=()=>{paused=true;$('pB').textContent='Play';shiftT(15*Math.PI/180);};
@@ -599,6 +598,10 @@ window.__ws={cam,startB,stopB,hBar,hasp,esB};
   // --- rotor bars: one material each, so each bar glows with its own current
   const bars=rotor.children.filter(o=>o.isMesh&&o.geometry.type==='BoxGeometry'&&o.material===alu);
   bars.forEach((b,i)=>{ b.material=alu.clone(); b.userData.barAng=i/NB*TAU; });
+  // Build 23: one yellow paint mark along the rotor and on its drive-end face, so the eye can follow the rotor while the field glow runs past it (for the picture only)
+  { const MC=JSON.parse(document.getElementById('SJG_DATA').textContent)['UI-SLIPVIEW-01'].mark_colour, mm=new THREE.MeshBasicMaterial({color:new THREE.Color(MC)}), a=0.5/NB*TAU;
+    const st=new THREE.Mesh(new THREE.BoxGeometry(0.03,1.0,0.008),mm); st.position.copy(P(0.3335,a,0)); st.rotation.y=a; rotor.add(st);
+    const fc=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.006,0.24),mm); fc.position.copy(P(0.2,a,0.565)); fc.rotation.y=a; rotor.add(fc); st.userData.noPart=fc.userData.noPart=true; window.__scRotorMark=[st,fc]; }
   // current beads that run along the bars (ride in a group that copies the rotor's position and spin)
   const beadG=new THREE.Group(); body.add(beadG);
   const NBD=4, beads=new THREE.InstancedMesh(new THREE.SphereGeometry(0.016,8,6),new THREE.MeshBasicMaterial({color:0xffffff}),NB*NBD);
@@ -632,7 +635,8 @@ window.__ws={cam,startB,stopB,hBar,hasp,esB};
   // --- white magnetic glow: air gap humps, rotor surface, stator core cut faces and end faces
   const magMat=()=>new THREE.MeshBasicMaterial({color:0xffffff,vertexColors:true,transparent:true,opacity:0.5,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
   // air gap: NA columns round the rotor; each column = [rotor surface bottom, top, hump bottom, top]
-  const NA=144, RS=0.3315, R0=0.348, HL=0.5, HUMP=0.12;
+  const FV=JSON.parse(document.getElementById('SJG_DATA').textContent)['GLOW-FIELDVIEW-01'];  // Build 23: each winding's own field pulses in place, the white strong spot is where they add up
+  const NA=144, RS=0.3315, R0=0.348, HL=0.5, HUMP=FV.spot_hump;
   const gp=new Float32Array(NA*4*3), gc=new Float32Array(NA*4*3), gi=[];
   for(let j=0;j<NA;j++){ const a=j*4, b=((j+1)%NA)*4;
     gi.push(a+2,b+2,a+3, b+2,b+3,a+3);      // hump outer skin
@@ -642,6 +646,12 @@ window.__ws={cam,startB,stopB,hBar,hasp,esB};
   }
   const gapGeo=new THREE.BufferGeometry(); gapGeo.setAttribute('position',new THREE.BufferAttribute(gp,3)); gapGeo.setAttribute('color',new THREE.BufferAttribute(gc,3)); gapGeo.setIndex(gi);
   const gap=new THREE.Mesh(gapGeo,magMat()); gap.frustumCulled=false; gap.renderOrder=5; body.add(gap);
+  // Build 23: band just inside the stator bore. It does not turn. Each winding's patch sits still and swells and collapses in that winding's colour.
+  const RB=FV.band_r, bp=new Float32Array(NA*2*3), bcol=new Float32Array(NA*2*3), bi=[];
+  for(let j=0;j<NA;j++){ const th=j/NA*TAU, o=j*6, a=j*2, b=((j+1)%NA)*2; bp[o]=bp[o+3]=RB*Math.sin(th); bp[o+2]=bp[o+5]=RB*Math.cos(th); bp[o+1]=-HL; bp[o+4]=HL; bi.push(a,b,a+1, b,b+1,a+1); }
+  const bandGeo=new THREE.BufferGeometry(); bandGeo.setAttribute('position',new THREE.BufferAttribute(bp,3)); bandGeo.setAttribute('color',new THREE.BufferAttribute(bcol,3)); bandGeo.setIndex(bi);
+  const band=new THREE.Mesh(bandGeo,magMat()); band.material.opacity=FV.band_opacity; band.frustumCulled=false; band.renderOrder=4; body.add(band);
+  const own=[0,0,0];
   // stator core overlay: list of vertices with (angle, radial fraction 0 at the bore to 1 at the back of the core)
   const sv=[], sidx=[], RI=0.368, RO=0.502, NR=6;
   const vtx=(th,f,y,dx,dz)=>{ const r=RI+(RO-RI)*f; sv.push({th,f,x:r*Math.sin(th)+dx,y,z:r*Math.cos(th)+dz}); return sv.length-1; };
@@ -665,7 +675,7 @@ window.__ws={cam,startB,stopB,hBar,hasp,esB};
   window.__scGlowTick=(i,live)=>{
     const now=performance.now(), dt=Math.min(0.1,(now-lastT)/1000); lastT=now;
     const R=window.__scRun, LIT=window.__scLit||{}, on=!!R&&!R.noGlow&&G.on&&live&&step===0;
-    gap.visible=stGlow.visible=on; strands.forEach(sm=>sm.visible=on&&cable&&cable.visible); beads.visible=on;
+    gap.visible=stGlow.visible=band.visible=on; strands.forEach(sm=>sm.visible=on&&cable&&cable.visible); beads.visible=on;
     if(!on){
       bars.forEach(b=>setEm(b.material,GREEN,0,LIT.bars)); segs.forEach(sg=>setEm(sg.o[0].material,GREEN,0,LIT.endrings)); studs.forEach(st=>setEm(st.material,GREEN,0,LIT.terminals));
       return;
@@ -690,14 +700,20 @@ window.__ws={cam,startB,stopB,hBar,hasp,esB};
     studs.forEach(st=>{ const k=st.userData.ph; setEm(st.material,lineCol[k],1.3*lv*ph[k]*ph[k],LIT.terminals); });
     // cable cores: L1, L2, L3
     strands.forEach((sm,k)=>{ sm.material.color.copy(lineCol[k]).multiplyScalar(0.06+0.94*Math.min(1,lv*Math.abs(cu[k]))); });
-    // white magnetic glow: swells under each pole and collapses between poles, and the pattern travels round
-    const lvB=R.bLvl;
-    for(let j=0;j<NA;j++){ const th=j/NA*TAU, m=Math.abs(B(th)), h=Math.pow(m,1.6), ro=R0+HUMP*h*lvB, sn=Math.sin(th), cs=Math.cos(th), o=j*12, c0=0.34*m*lvB, c1=0.62*h*lvB;
+    // Build 23. Each winding's own field: fixed in place, it only swells, collapses and swells again the other way (that winding's colour).
+    // Winding k sits on axis -k*120/pp degrees and carries current ph[k]. The three added together give B(th) above, the white strong spot, which is the only thing that moves round.
+    const lvB=R.bLvl, SH=FV.own_sharp, GA=TAU/3/pp;
+    const ownCol=(th,g)=>{ own[0]=own[1]=own[2]=0; for(let k=0;k<3;k++){ const w=g*Math.abs(ph[k])*Math.pow(Math.abs(Math.cos(pp*th+k*GA*pp)),SH); own[0]+=lineCol[k].r*w; own[1]+=lineCol[k].g*w; own[2]+=lineCol[k].b*w; } };
+    for(let j=0;j<NA;j++){ const th=j/NA*TAU, o=j*6; ownCol(th,FV.band_gain*lvB); bcol[o]=bcol[o+3]=own[0]; bcol[o+1]=bcol[o+4]=own[1]; bcol[o+2]=bcol[o+5]=own[2]; }
+    bandGeo.attributes.color.needsUpdate=true;
+    // white strong spot in the air gap: where the three winding fields add up. Narrow, so it reads as a spot running round, not as the whole field turning.
+    for(let j=0;j<NA;j++){ const th=j/NA*TAU, m=Math.abs(B(th)), h=Math.pow(m,FV.spot_sharp), ro=R0+HUMP*h*lvB, sn=Math.sin(th), cs=Math.cos(th), o=j*12, c0=FV.spot_gain*0.55*h*lvB, c1=FV.spot_gain*h*lvB;
       gp[o]=RS*sn; gp[o+1]=-HL; gp[o+2]=RS*cs;  gp[o+3]=RS*sn; gp[o+4]=HL; gp[o+5]=RS*cs;
       gp[o+6]=ro*sn; gp[o+7]=-HL; gp[o+8]=ro*cs; gp[o+9]=ro*sn; gp[o+10]=HL; gp[o+11]=ro*cs;
       gc[o]=gc[o+1]=gc[o+2]=gc[o+3]=gc[o+4]=gc[o+5]=c0; gc[o+6]=gc[o+7]=gc[o+8]=gc[o+9]=gc[o+10]=gc[o+11]=c1; }
     gapGeo.attributes.position.needsUpdate=true; gapGeo.attributes.color.needsUpdate=true;
-    sv.forEach((v,n)=>{ const m=Math.abs(B(v.th)), c=Math.max(0,Math.min(1,(m*1.3-v.f)/0.4))*(0.25+0.6*m)*lvB; scol[n*3]=scol[n*3+1]=scol[n*3+2]=c; });
+    // stator core faces: the windings' own colours, fading toward the back of the core
+    sv.forEach((v,n)=>{ ownCol(v.th,FV.core_gain*lvB*(1-0.6*v.f)); scol[n*3]=own[0]; scol[n*3+1]=own[1]; scol[n*3+2]=own[2]; });
     stGeo.attributes.color.needsUpdate=true;
   };
 }
@@ -961,7 +977,7 @@ const TECO={"frame":{"lo":[-0.6,-0.6463,-0.646],"hi":[0.6953,0.6459,0.6462],"p":
   packs.forEach(pk=>pk.children.forEach(o=>{ if(o.isMesh&&o.geometry.type==='SphereGeometry') o.userData.part='terminals'; })); // lugs on the stud tips count as terminals
   T(cowl,'cowl'); T(shieldN,'shieldN'); T(shieldD,'shieldD');
   rotorSlide.children.forEach(o=>{ if(o.isMesh) o.userData.part='bearing'; });
-  rotor.traverse(m=>{ if(!m.isMesh) return; m.userData.part= m===shaft||m===keyb?'shaft': m.material===lam?'rotorcore': m.geometry.type==='BoxGeometry'?'bars':'endrings'; });
+  rotor.traverse(m=>{ if(!m.isMesh||m.userData.noPart) return; m.userData.part= m===shaft||m===keyb?'shaft': m.material===lam?'rotorcore': m.geometry.type==='BoxGeometry'?'bars':'endrings'; });
   T(fan,'fan');
   // own material per part (not windings: they already glow with current) so one part can be lit on its own
   const own=new Map();
