@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AC Motors Showcase (draft) – built on Motor workshop v2</title>
+<title>Three-Phase Induction Motor SIM (draft)</title>
 <style>
 :root{--ink:#fff;--acc:#ffe600}
 *{box-sizing:border-box}
@@ -334,11 +334,14 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
 /* Build 23: winding colours key (GLOW-FIELDVIEW-01) */
 #sc .legend .lgW{background:conic-gradient(#d8342c 0 33%,#f2f2f2 33% 66%,#2a6fdb 66% 100%)}
 #pushWrap ul.lgd .k.own{background:conic-gradient(#d8342c 0 33%,#f2f2f2 33% 66%,#2a6fdb 66% 100%)}
+
+/* Build 25: on a short laptop screen (1366x768) the info panel stops clear of the bottom bar and scrolls inside itself */
+body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23184E57'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%235fd36b'/%3E%3C/svg%3E">
-<link rel="preload" as="script" href="three.r128.js">
-<link rel="preload" as="script" href="three-addons.js">
-<link rel="preload" as="script" href="motor-scene.js">
+<link rel="preload" as="script" href="three.r128.js?b=20261219_0414">
+<link rel="preload" as="script" href="three-addons.js?b=20261219_0414">
+<link rel="preload" as="script" href="motor-scene.js?b=20261219_0414">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -425,7 +428,7 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
  },
  "SEC-3PH-01": {
   "title": "2. Three-phase supply",
-  "body": "Industrial power comes on three wires, not one. Each carries the same wave, but they take turns: <b class=\"u\">U<\/b> peaks first, then <b class=\"v\">V<\/b> a third of a wave later, then <b class=\"w\">W<\/b> a third after that. There is always one wire pushing hard while the others ease off, so the power never drops away. Watch the windings in the motor light up in the same order.",
+  "body": "Industrial power comes on three wires, not one. Each carries the same wave, but they take turns: <b class=\"u\">U<\/b> peaks first, then <b class=\"v\">V<\/b> a third of a wave later, then <b class=\"w\">W<\/b> a third after that. There is always one wire pushing hard while the others ease off, so the power never drops away. Watch the three waves take their turns in that order.",
   "curious": "A third of a wave is 120°, so the three phasors sit 120° apart and turn together. At every instant the three values add up to zero. That is why a balanced three-phase load needs no neutral wire to carry current back."
  },
  "SIM-3PH-01": {
@@ -489,14 +492,16 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
    6,
    8
   ],
-  "default": 2,
-  "aria": "Pole switch"
+  "default": 4,
+  "aria": "Pole switch",
+  "_note": "Build 25: default is 4-pole, 1500 rpm (Ray's ruling 17 Dec 2026, fix brief item 2)."
  },
  "UI-BANNER-01": {
   "text": "DRAFT – NOT FOR CONSTRUCTION · SJG PRIVATE · Ray to sign · All values TBC"
  },
  "UI-SOURCE-01": {
-  "text": "Source: AC Motors Showcase Build Brief, draft 16 Dec 2026"
+  "text": "",
+  "_note": "Build 25: source line taken off the pages so an old draft date is not shown on the website (fix brief item 8). Was: Source: AC Motors Showcase Build Brief, draft 16 Dec 2026"
  },
  "UI-NAV-01": {
   "back": "◀ Back",
@@ -561,7 +566,8 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
   "text": "Australian supply is now 230/400 V. Older motors like this one are still rated 415 V and run normally on today's supply. Supply tolerance and standard clause <span class=\"tbc\">TBC<\/span>."
  },
  "NOTE-VWHITE-01": {
-  "text": "V white hex <span class=\"tbc\">TBC<\/span> (draft uses #f2f2f2)."
+  "text": "V white hex <span class=\"tbc\">TBC<\/span> (draft uses #f2f2f2).",
+  "_note": "Build 25: internal draft note, no longer shown on page 2 (fix brief item 8). V stays #f2f2f2 until Ray confirms."
  },
  "DATA-MOTOR-2P-01": {
   "source": "TECO Te3 Datasheet-1246.pdf, p.1",
@@ -745,7 +751,7 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
   "default_load": 75,
   "calc_note": "Current at 50% and 75% load calculated from the datasheet: I = P ÷ (√3 × 415 V × efficiency × power factor). Current at 100% is the datasheet FLC.",
   "speed_note": "Speed falls in a straight line from synchronous at no load to the datasheet full-load speed.",
-  "torque_note": "Shaft torque = output power ÷ shaft speed (calculated). At 100% load this matches the datasheet full-load torque."
+  "torque_note": "Shaft torque = output power ÷ shaft speed (calculated). At 100% load this gives 35.7 / 71.7 / 108.9 / 143.9 Nm for 2 / 4 / 6 / 8 pole. The TECO datasheets list 35.7 / 71.8 / 108 / 144 Nm. The two are within 1%."
  },
  "SEC-RUN-01": {
   "title": "5. The motor running",
@@ -766,10 +772,12 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
   "cw": "Clockwise",
   "ccw": "Anticlockwise",
   "chart_title": "Line currents U, V, W (peak = RMS × √2)",
-  "star_warn": "Star on 415 V: this motor is wound for delta at 415 V, so each winding gets 415 ÷ √3 = 240 V. Supply voltage stays 415 V. Torque drops to about one third, so slip rises and speed falls under the same load. No-load current drops to about one third. Too much load and it stalls. Star values here are calculated from standard motor theory, not TECO.",
+  "star_warn": "Star on 415 V: this motor is wound for delta at 415 V, so each winding gets 415 ÷ √3 = 240 V. Supply voltage stays 415 V. Torque drops to about one third, so slip rises and speed falls under the same load. No-load current drops to about one third. <b>On load the line current does not drop to a third.<\/b> Each winding has to carry about twice its delta current to do the same work, so running a delta-rated motor in star on load overheats the windings. Too much load and it stalls. Star values here are calculated from standard motor theory, not TECO.",
   "tbc_below50": "TBC below 50% load (datasheet gives 50, 75, 100%)",
   "src": "Datasheet values from TECO Te3 Datasheet-{n}.pdf, p.1: full-load current, speed and torque, and power factor at 50/75/100%. Part-load current, speed, slip and torque are calculated (see notes below).",
-  "curious": "Why does the current rise with load? More load slows the rotor a little, so the spinning field sweeps past the rotor bars faster. That drives more current in the rotor, and the supply has to feed it. The small gap between field speed and rotor speed is called slip. The supply here is 415 V, 50 Hz. The rotor bar view on the right shows it happening."
+  "curious": "Why does the current rise with load? More load slows the rotor a little, so the spinning field sweeps past the rotor bars faster. That drives more current in the rotor, and the supply has to feed it. The small gap between field speed and rotor speed is called slip. The supply here is 415 V, 50 Hz. The rotor bar view on the right shows it happening.",
+  "star_now": "Now, at {L}% load: each winding carries {r}× its delta current ({iy} A in star, {id} A in delta).",
+  "star_now_stall": "Now, at {L}% load: stalled in star."
  },
  "UI-LOADSLIDER-01": {
   "label": "Load",
@@ -1131,13 +1139,13 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
   "next_tip": "Next step (.)",
   "steps": [
    "The motor is assembled and running. Press Next step to start taking it apart.",
-   "Step 1. Take the terminal box lid off. Mark and disconnect the supply cables and note the star or delta links.",
+   "Step 1. Isolate, lock out and prove dead before you open the terminal box. Then take the terminal box lid off. Mark and disconnect the supply cables and note the star or delta links.",
    "Step 2. Undo the screws and pull the fan cowl off the non-drive end.",
    "Step 3. Remove the fan clip and pull the cooling fan off the shaft.",
    "Step 4. Undo the end shield bolts and take off the non-drive end shield. Mark its position first so it goes back the same way.",
    "Step 5. Take off the drive end shield. The bearings stay on the shaft.",
    "Step 6. Withdraw the rotor out the drive end. Support it so it does not drag on the stator windings.",
-   "Step 7. Exploded view of the three winding packs (U, V, W). Each phase is two groups of four concentric coils, and together they fill every slot round the rotor. In a rewind the old coils are cut out of the slots and new packs are wound and fitted."
+   "Step 7. Exploded view of the three winding packs (U, V, W). Each phase is two groups of four concentric coils, and together they fill every slot round the stator. In a rewind the old coils are cut out of the slots and new packs are wound and fitted."
   ]
  },
  "UI-PARTDETAIL-01": {
@@ -1146,7 +1154,8 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
   "more": "More about it",
   "check": "What to check",
   "faults": "Common faults",
-  "draft_note": "What to check and common faults: draft wording by Claude for Ray to check. General trade guidance only, no TECO limits or figures."
+  "draft_note": "What to check and common faults: draft wording by Claude for Ray to check. General trade guidance only, no TECO limits or figures.",
+  "_note": "Build 25: draft_note is internal and no longer shown to viewers (fix brief item 8). The check and fault wording is still draft for Ray to check."
  },
  "DET-FRAME-01": {
   "more": "Cast iron or aluminium housing. The fins add surface area to carry heat away. Keep them clean: built-up dust makes a motor run hot.",
@@ -1431,7 +1440,7 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
  },
  "SEC-DOL-01": {
   "body": "A direct-on-line (DOL) starter is the simplest way to start a motor. Press START and a contactor closes, putting the full supply voltage straight onto the windings.",
-  "body2": "The rotor is standing still at that moment, so the motor pulls about {x} times its full-load current. As the rotor picks up speed the current falls away to its running value. Watch it on the trace.",
+  "body2": "At the moment of start the motor pulls about {x} times its full-load current. As the rotor picks up speed the current falls away to its running value. Watch it on the trace.",
   "btn_start": "START",
   "btn_stop": "STOP",
   "tip_start": "Start the motor (S)",
@@ -1461,7 +1470,7 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
  },
  "SIM-STARTCUR-01": {
   "title": "Run-up current trace",
-  "y": "Line current (A)",
+  "y": "Line current (A RMS)",
   "x": "Time (not to scale)",
   "start_lbl": "Start: {a} A = {pct}% of full-load current",
   "flc_lbl": "Full-load current {a} A (datasheet)",
@@ -2100,6 +2109,11 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
   "own_sharp": 4,
   "core_gain": 1.0,
   "legend": "Red, white, blue = each winding's own field"
+ },
+ "UI-TITLE-01": {
+  "_note": "Build 25 (Ray 18 Dec 2026): the sim is called \"Three-Phase Induction Motor SIM\" (was AC Motors Showcase). It only shows three-phase squirrel-cage induction motors. Used for the browser tab title and the page region label. File and web folder names are unchanged so the website address does not break.",
+  "text": "Three-Phase Induction Motor SIM",
+  "tab": "Three-Phase Induction Motor SIM (draft)"
  }
 }
 </script>
@@ -2109,7 +2123,7 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
 <button id="scWhite" aria-pressed="false" data-title="UI-WHITEROOM-01.tip"></button>
 <button id="scShowTab" data-t="UI-NAV-01.info_show" data-title="UI-NAV-01.info_tip"></button>
 <div id="stripBar"><b id="sbNo"></b><span id="sbTxt"></span><span class="sbB"><button id="sbPrev" data-t="SIM-MARKUP-01.prev"></button><button id="sbNext" data-t="SIM-MARKUP-01.next"></button></span></div>
-<div id="sc" role="region" aria-label="Showcase page">
+<div id="sc" role="region" data-aria="UI-TITLE-01.text">
 <button id="scHideX" data-t="UI-NAV-01.hide_x" data-title="UI-NAV-01.info_tip"></button>
 <div id="scSectionLabel" class="sectionLabel" aria-live="polite"></div>
   <section class="page" data-page="1">
@@ -2141,7 +2155,6 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
     </div>
     <p><small data-t="SIM-3PH-01.note"></small></p>
     <p><small data-t="NOTE-415V-01.text"></small></p>
-    <p><small data-t="NOTE-VWHITE-01.text"></small></p>
   </section>
   <section class="page" data-page="3">
     <div class="hd"><h2 data-t="SEC-FIELD-01.title"></h2><span class="src" data-t="UI-SOURCE-01.text"></span></div>
@@ -2210,6 +2223,7 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
     <div class="ctrls"><button id="glowB" data-title="UI-GLOW-01.tip"></button><button id="lidB" data-title="UI-LID-01.tip"></button><button id="slipB" data-title="UI-SLIPVIEW-01.tip"></button><span class="legend"><i class="lgC"></i><span data-t="GLOW-CURRENT-01.legend"></span> <i class="lgM"></i><span data-t="GLOW-MAG-01.legend"></span> <i class="lgW"></i><span data-t="GLOW-FIELDVIEW-01.legend"></span></span></div>
     <p><small id="slipNote"></small></p>
     <p id="starWarn" class="warn" data-t="SEC-RUN-01.star_warn"></p>
+    <p id="starNow" class="warn"></p>
     <p id="starCalc" class="warn"></p>
     <p class="hint" data-t="UI-PARTBUBBLE-01.hint"></p>
     <p><small data-t="UI-LID-01.note"></small></p>
@@ -2236,7 +2250,6 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
     <p data-t="SEC-STRIP-01.body"></p>
     <p class="safe" data-t="SEC-STRIP-01.safety"></p>
     <p><small data-t="SEC-STRIP-01.glow_note"></small></p>
-    <p><small data-t="UI-PARTDETAIL-01.draft_note"></small></p>
   </section>
   <section class="page" data-page="7">
     <div class="hd"><h2 data-t="SEC-TESTS-01.title"></h2><span class="src" data-t="UI-SOURCE-01.text"></span></div>
@@ -2284,7 +2297,7 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
 <div id="tSpots"></div>
 <button id="cvShow" data-t="UI-CURVEWIN-01.show" data-title="UI-CURVEWIN-01.tip"></button>
 <div id="partBub" role="dialog" aria-live="polite" hidden><button id="pbX" data-aria="UI-PARTBUBBLE-01.close">×</button><b id="pbN"></b><div class="pbR"><span data-t="UI-PARTBUBBLE-01.what"></span>: <span id="pbW"></span></div><div class="pbR"><span data-t="UI-PARTBUBBLE-01.does"></span>: <span id="pbD"></span></div><div id="pbG"></div><button id="pbMore" data-t="UI-PARTDETAIL-01.open"></button></div>
-<div id="partDet" role="dialog" aria-modal="false" hidden><button id="pdX" data-t="UI-PARTDETAIL-01.close"></button><h2 id="pdN"></h2><h4 data-t="UI-PARTBUBBLE-01.what"></h4><p id="pdW"></p><h4 data-t="UI-PARTBUBBLE-01.does"></h4><p id="pdD"></p><h4 data-t="UI-PARTDETAIL-01.more"></h4><p id="pdM"></p><h4 data-t="UI-PARTDETAIL-01.check"></h4><ul id="pdC"></ul><h4 data-t="UI-PARTDETAIL-01.faults"></h4><ul id="pdF"></ul><p class="pdNote" data-t="UI-PARTDETAIL-01.draft_note"></p></div>
+<div id="partDet" role="dialog" aria-modal="false" hidden><button id="pdX" data-t="UI-PARTDETAIL-01.close"></button><h2 id="pdN"></h2><h4 data-t="UI-PARTBUBBLE-01.what"></h4><p id="pdW"></p><h4 data-t="UI-PARTBUBBLE-01.does"></h4><p id="pdD"></p><h4 data-t="UI-PARTDETAIL-01.more"></h4><p id="pdM"></p><h4 data-t="UI-PARTDETAIL-01.check"></h4><ul id="pdC"></ul><h4 data-t="UI-PARTDETAIL-01.faults"></h4><ul id="pdF"></ul></div>
 <div id="partHov" hidden></div>
 <div id="scNav">
   <button id="scBack" data-t="UI-NAV-01.back"></button>
@@ -2579,14 +2592,14 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
     if(live){
       // white magnetic glow: swells under each pole in the stator, the air gap and the rotor rim
       // Build 23 (GLOW-FIELDVIEW-01), room view: each winding's own field stays put in the stator and only swells and collapses in its own colour. The white is the strong spot where they add up.
-      const FV=t('GLOW-FIELDVIEW-01'), own=!ride, SH2=own?FV.spot_sharp:1.4;
+      const FV=DATA['GLOW-FIELDVIEW-01'], own=!ride, SH2=own?FV.spot_sharp:1.4;
       if(own){ const wtv=s?s.getWt():0, GA=TAU/3, cu=[0,1,2].map(k=>Math.sin(wtv-k*GA)), ph=dir>0?cu:[cu[0],cu[2],cu[1]], rgb=PHS.map(p=>[1,3,5].map(i=>parseInt(p.colour.slice(i,i+2),16))), NW=180;
         for(let j=0;j<NW;j++){ const a=(j+0.5)/NW*TAU; let W=0, cr=0, cg2=0, cb=0;
           for(let k=0;k<3;k++){ const w=Math.abs(ph[k])*Math.pow(Math.abs(Math.cos(pp*a-k*GA)),FV.own_sharp); W+=w; cr+=rgb[k][0]*w; cg2+=rgb[k][1]*w; cb+=rgb[k][2]*w; }
           if(W<0.02) continue; g.globalAlpha=Math.min(1,W)*lv*0.9; g.fillStyle='rgb('+Math.round(cr/W)+','+Math.round(cg2/W)+','+Math.round(cb/W)+')';
           g.beginPath(); g.arc(cx,cy,Ro-4,j/NW*TAU,(j+1)/NW*TAU+0.004); g.arc(cx,cy,Ri+6,(j+1)/NW*TAU+0.004,j/NW*TAU,true); g.closePath(); g.fill(); }
         g.globalAlpha=1;
-        if(pp<=2) for(let k=0;k<3;k++) for(let n=0;n<2*pp;n++){ const a=(k*GA+n*Math.PI)/pp; text(g,PHS[k].name,cx+(Ro-28)*Math.cos(a),cy+(Ro-28)*Math.sin(a),'#000',15,'center','middle'); } }
+        for(let k=0;k<3;k++) for(let n=0;n<2*pp;n++){ const a=(k*GA+n*Math.PI)/pp; text(g,PHS[k].name,cx+(Ro-28)*Math.cos(a),cy+(Ro-28)*Math.sin(a),'#000',pp>2?12:15,'center','middle'); } }
       const NSEG=240, reach=a=>Math.pow(Math.abs(Bf(a)),SH2)*lv;
       g.beginPath();
       for(let j=0;j<=NSEG;j++){ const a=j/NSEG*TAU, r=own?Ri+4:Ri+4+(Ro-Ri-8)*reach(a); j?g.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a)):g.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a)); }
@@ -2657,6 +2670,8 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
     set('load5v',load5+' '+t('UI-LOADSLIDER-01.unit')); set('load5bv',load5+' '+t('UI-LOADSLIDER-01.unit')); ld.value=ldb.value=load5;
     const below=t('SEC-RUN-01.tbc_below50');
     const S=DATA['SIM-STAR-01'], q=Y?opY(m,load5,o):o;
+    // Build 25: in star, say how hard each winding is working now. Delta winding current = line current ÷ √3; star winding current = line current.
+    { const el=document.getElementById('starNow'); if(el) el.textContent=!Y?'':q.stall?t('SEC-RUN-01.star_now_stall',{L:load5}):t('SEC-RUN-01.star_now',{L:load5,r:(q.I/(o.I/Math.sqrt(3))).toFixed(1),iy:q.I.toFixed(1),id:(o.I/Math.sqrt(3)).toFixed(1)}); }
     set('r5i',q.I.toFixed(1)+' A'); const nl=!q.stall&&q.s<=0; set('r5n',nl?t('SEC-RUN-01.noload_speed',{ns:q.n.toFixed(0)}):q.n.toFixed(0)+RPM); set('r5s',nl?t('SEC-RUN-01.noload_slip'):q.s.toFixed(2)+' %');
     set('r5t',q.T.toFixed(1)+' Nm'); set('r5p',q.pf==null?(Y?TBC:below):q.pf.toFixed(2));
     const sw=document.getElementById('starCalc'); if(sw){ sw.textContent=Y?(q.stall?t('SIM-STAR-01.stall',{pct:q.bdPct.toFixed(0),ilr:q.ilr.toFixed(1)}):S.label+' '+S.lbl_bd+' ≈ '+q.bdPct.toFixed(0)+'% FLT.'):''; sw.classList.toggle('stall',!!q.stall); }
@@ -2926,7 +2941,8 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
   window.addEventListener('keydown',e=>{
     if(!document.body.classList.contains('scOn')) return;
     e.stopImmediatePropagation();
-    if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'&&e.key!==' ') { if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return; }
+    // Build 25: while a slider, list or text box has focus the keys belong to it. Arrow keys move the load slider, they do not turn the page.
+    if(/^(SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.tagName==='INPUT'&&e.key!==' ') return;
     const k=e.key;
     if(k==='ArrowRight'||k==='PageDown'){ e.preventDefault(); press(document.getElementById('scNext')); }
     else if(k==='ArrowLeft'||k==='PageUp'){ e.preventDefault(); press(document.getElementById('scBack')); }
@@ -3189,9 +3205,11 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
     const th=tms/T*2*Math.PI; let d=th-s.getWt(); d=((d+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI; if(Math.abs(d)>1e-9) s.shiftT(d); }
   // test hooks for screenshots: #p3&t=4&poles=4&pause
   const q=new URLSearchParams(location.hash.replace(/^#p\d+&?/,''));
-  const startPg=+(location.hash.match(/^#p(\d)/)||[0,1])[1];
+  const startPg=+(location.hash.match(/^#p(\d+)/)||[0,1])[1];
   if(q.has('t')){ tms=+q.get('t'); } if(q.has('pause')){ playing=false; hashPause=true; } if(q.has('hide')) setInfo(true); if(q.has('load')){ load5=+q.get('load'); document.getElementById('load5').value=load5; } if(q.has('star')) conn='Y'; if(q.has('rev')) rev=true; if(q.has('nocurves')) setCv(true); if(q.has('noglow')) glowOn=false; if(q.has('step')) sStep=+q.get('step'); if(q.has('lid')) lidOff=true; if(q.has('room')) pView='room'; if(q.has('tab')){ if(startPg===4) setP4Tab(q.get('tab')); else setTab(q.get('tab')); } if(q.has('slip')) slipPh=+q.get('slip'); if(q.has('poles')) { if(startPg===5) poles5=+q.get('poles'); else if(startPg===4) setPlate(+q.get('poles')); else setPoles(+q.get('poles')); }
   show(startPg); booted=true; syncCtrls(); requestAnimationFrame(frame);
+  // Build 25: typing #p1 to #p6 in the address bar changes page while the showcase is open. Anything past the last page goes to the last page.
+  window.addEventListener('hashchange',()=>{ const mh=location.hash.match(/^#p(\d+)/); if(!mh) return; const n=Math.max(1,Math.min(NPAGES,+mh[1])); if(n!==page) show(n); else if(location.hash!=='#p'+page) history.replaceState(null,'','#p'+page); });
   // Build 21: the 3D motor now loads after the first screen. When it is ready, set the current page up again and take the note away.
   const note3d=document.getElementById('sc3dNote');
   window.__scOn3d=()=>{ note3d.hidden=true; const p=page; dolIn=false; show(p); if(q.has('start')&&startPg===4&&WS()) WS().act('start'); };
@@ -3233,7 +3251,7 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
 // Web version: fetch and start the 3D files in order after the first paint (same order and signals as the one-file build)
 (function(){ const files=["three.r128.js", "three-addons.js", "motor-scene.js"]; let i=0; const t0=performance.now();
   function next(){ if(i>=files.length){ window.__sc3dReady=true; window.__sc3dMs=Math.round(performance.now()-t0); if(window.__scOn3d) window.__scOn3d(); return; }
-    const sc=document.createElement('script'); sc.src=files[i++]; sc.async=false; sc.onload=()=>setTimeout(next,0); sc.onerror=()=>{ const n=document.getElementById('sc3dNote'); if(n) n.textContent='3D motor could not load. Refresh the page.'; };
+    const sc=document.createElement('script'); sc.src=files[i++]+'?b=20261219_0414'; sc.async=false; sc.onload=()=>setTimeout(next,0); sc.onerror=()=>{ const n=document.getElementById('sc3dNote'); if(n) n.textContent='3D motor could not load. Refresh the page.'; };
     document.body.appendChild(sc); }
   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(next,80))); })();
 </script>
