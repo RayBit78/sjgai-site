@@ -3,356 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SJG AI</title>
+<title>SJG AI | Apps and training, made in Australia</title>
 <meta name="description" content="SJG AI PTY LTD is an Australian company making apps and websites, including Long Haul Notes and the AC Motors Showcase, an interactive training look at a TECO Te3 11 kW AC motor.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath fill='none' stroke='%23b8975a' stroke-width='1.75' stroke-linecap='round' d='M21.2 9.4C20 7.8 18.1 6.9 15.6 6.9 12.2 6.9 9.8 8.8 9.8 11.4c0 5 11.8 3.1 11.8 8.8 0 3.1-2.7 5.4-6.7 5.4-2.9 0-5.3-1.2-6.6-3.3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#004C50">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23004C50'/%3E%3Cpath fill='%23D5B676' d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #ffffff;
-    --ink: #111111;
-    --rule: #e5e5e5;
-    --gold: #b8975a;
-    --green: #1f3a2e;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    font-weight: 400;
-  }
-  header, main, footer { max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; }
-  header { padding-top: 5rem; padding-bottom: 3rem; }
-  .wordmark {
-    margin: 0;
-    font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
-    font-weight: 600;
-    font-size: 3rem;
-    letter-spacing: .02em;
-    color: #111111;
-    line-height: 1.05;
-  }
-  .wordmark-rule {
-    display: block;
-    width: 3.5rem;
-    height: 1px;
-    background: var(--gold);
-    border: 0;
-    margin: 1.15rem 0 0;
-  }
-  .tag {
-    margin: 1rem 0 0;
-    color: var(--ink);
-    font-size: .95rem;
-    letter-spacing: .04em;
-    font-weight: 400;
-  }
-  section { padding: 2.75rem 0; border-top: 1px solid var(--rule); }
-  h2 {
-    margin: 0 0 1.15rem;
-    font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
-    font-weight: 500;
-    font-size: 1.05rem;
-    color: var(--green);
-    letter-spacing: .16em;
-    line-height: 1.3;
-    font-variant: small-caps;
-    font-variant-caps: small-caps;
-    text-transform: lowercase;
-    border-bottom: 1px solid var(--gold);
-    padding-bottom: .55rem;
-    display: inline-block;
-  }
-  h3 {
-    margin: 1.75rem 0 .6rem;
-    font-family: "Source Sans 3", system-ui, sans-serif;
-    font-weight: 600;
-    font-size: 1.05rem;
-    color: var(--ink);
-    letter-spacing: .01em;
-  }
-  p { margin: .7rem 0; }
-  ul { margin: .85rem 0; padding-left: 1.2rem; }
-  li { margin: .4rem 0; }
-  a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--gold);
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-  }
-  a:hover { text-decoration-thickness: 2px; color: var(--green); }
-  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .one-liner { margin: .2rem 0 1rem; font-size: 1.15rem; }
-  .note {
-    margin: 1.4rem 0;
-    padding: 1rem 1.1rem;
-    border: 1px solid var(--rule);
-  }
-  .shot {
-    margin: 1.25rem auto;
-    border: 1px solid var(--green);
-    background: var(--paper);
-    padding: 0;
-  }
-  .shot img { display: block; width: 100%; height: auto; }
-  .shot figcaption {
-    margin: 0;
-    padding: .45rem .7rem .55rem;
-    border-top: 1px solid var(--rule);
-    font-family: "Cormorant Garamond", Palatino, serif;
-    font-style: italic;
-    font-size: .95rem;
-    color: var(--ink);
-  }
-  .shot-phone { max-width: 18rem; }
-  .shot-wide { max-width: 100%; }
-  .shots-pair {
-    display: grid;
-    gap: 1rem;
-    margin: 1.25rem 0;
-    justify-items: center;
-    align-items: start;
-  }
-  footer {
-    padding-top: 2.5rem;
-    padding-bottom: 4.5rem;
-    border-top: 1px solid var(--green);
-    font-size: .92rem;
-  }
-  footer p { margin: .4rem 0; }
-  footer strong { color: var(--green); font-weight: 600; }
-
-  h2 a { color: inherit; text-decoration: none; }
-  h2 a:hover { color: inherit; }
-  h2 a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .phone-link {
-    display: block;
-    max-width: 18rem;
-    margin: 1.25rem auto;
-  }
-  .phone-link img { display: block; width: 100%; height: auto; }
-  .phone-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .back { margin: 0 0 1.5rem; font-size: .95rem; }
-  header a.wordmark-link { color: inherit; text-decoration: none; }
-  header a.wordmark-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-  .game-card {
-    margin: 1.25rem 0 0;
-    border: 1px solid var(--green);
-    background: var(--paper);
-    padding: 0;
-  }
-  a.game-card-link {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-  }
-  a.game-card-link:hover { color: inherit; text-decoration: none; }
-  a.game-card-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .game-card img { display: block; width: 100%; height: auto; }
-  .game-card-body {
-    margin: 0;
-    padding: .85rem .9rem 1.1rem;
-    border-top: 1px solid var(--rule);
-  }
-  .game-card-body h3 {
-    margin: 0 0 .8rem;
-    font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
-    font-weight: 600;
-    font-size: 1.35rem;
-    letter-spacing: .01em;
-    color: var(--ink);
-  }
-  .play-free {
-    display: inline-block;
-    padding: .45rem 1.15rem;
-    border: 1px solid var(--gold);
-    background: var(--green);
-    color: #ffffff;
-    font-family: "Source Sans 3", system-ui, sans-serif;
-    font-weight: 600;
-    font-size: .95rem;
-    letter-spacing: .04em;
-    line-height: 1.2;
-  }
-  a.game-card-link:hover .play-free { background: #162a22; }
-  .game-card-body h3:has(+ .game-card-line) { margin-bottom: .35rem; }
-  .game-card-line { margin: 0 0 .9rem; font-size: 1rem; line-height: 1.45; }
-  .mobile-note {
-    margin: 0;
-    padding: .8rem .95rem;
-    background: #faf8f3;
-    color: #3a2a10;
-    border: 1px solid var(--gold);
-    font-weight: 600;
-    font-size: 1.02rem;
-    line-height: 1.4;
-  }
-  .game-card .mobile-note { border: 0; border-bottom: 1px solid var(--gold); }
-  .mobile-note strong { color: var(--green); }
-  @media (max-width: 640px) {
-    .mobile-note { font-size: 1.08rem; padding: .95rem 1rem; }
-  }
-  @media (min-width: 640px) {
-    .wordmark { font-size: 4.25rem; }
-    body { font-size: 1.125rem; }
-    header { padding-top: 6.25rem; padding-bottom: 3.75rem; }
-    .shots-pair { grid-template-columns: 1fr 1fr; }
-  }
-
-  .lhn-pair {
-    display: grid;
-    grid-template-columns: minmax(0, 18rem) minmax(8.5rem, 14rem);
-    gap: 1.5rem 2rem;
-    align-items: start;
-    justify-content: start;
-    margin: 1.25rem 0 0;
-  }
-  .lhn-pair .phone-link {
-    margin: 0;
-    max-width: 18rem;
-    width: 100%;
-  }
-  .pow-open {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-    border-left: 1px solid var(--gold);
-    padding: .2rem 0 .2rem 1.15rem;
-  }
-  .pow-open:hover { color: inherit; }
-  .pow-open:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .pow-kicker {
-    display: block;
-    font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
-    font-weight: 500;
-    font-size: 1.05rem;
-    color: var(--green);
-    letter-spacing: .16em;
-    line-height: 1.3;
-    font-variant: small-caps;
-    text-transform: lowercase;
-    border-bottom: 1px solid var(--gold);
-    padding-bottom: .45rem;
-    margin: 0 0 .85rem;
-  }
-  .pow-title {
-    display: block;
-    font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
-    font-weight: 600;
-    font-size: 1.7rem;
-    line-height: 1.1;
-    color: var(--ink);
-    margin: 0 0 .7rem;
-  }
-  .pow-go {
-    display: inline-block;
-    font-size: .98rem;
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--gold);
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-  }
-  .pow-open:hover .pow-go { text-decoration-thickness: 2px; color: var(--green); }
-  @media (max-width: 520px) {
-    .lhn-pair {
-      grid-template-columns: minmax(0, 1.35fr) minmax(6.4rem, .9fr);
-      gap: .85rem .9rem;
-      align-items: start;
-    }
-    .pow-title { font-size: 1.25rem; }
-    .pow-kicker { font-size: .82rem; letter-spacing: .1em; }
-    .pow-go { font-size: .9rem; }
-    .pow-open { padding-left: .8rem; }
-  }
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<header>
-  <h1 class="wordmark">SJG AI</h1>
-  <hr class="wordmark-rule">
-  <p class="tag">Apps and websites, made in Australia.</p>
-</header>
-
-<main>
-  <section id="about">
-    <h2>Who we are</h2>
-    <p>SJG AI PTY LTD is an Australian company that makes apps and websites. Our first app is Long Haul Notes. We also make the odd free game, and an AC motors training showcase.</p>
-  </section>
-
-  <section id="long-haul-notes">
-    <h2><a href="https://www.sjgmedia.au/long-haul-notes.html">Long Haul Notes</a></h2>
-    <div class="lhn-pair">
-    <a class="phone-link" href="https://www.sjgmedia.au/long-haul-notes.html">
-      <img src="lhn-your-state.webp" width="720" height="1510" alt="Long Haul Notes on an iPhone, showing the Your state screen with Western Australia picked.">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <nav class="nav-side left" aria-label="Primary">
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+    <a class="logo" href="index.html" aria-label="SJG AI home">
+      <span class="logo-word" aria-hidden="true"><span class="sjg">SJG</span> <span class="ai">AI</span></span>
+      <svg class="logo-mark" viewBox="0 0 144 14" aria-hidden="true" focusable="false"><path fill="#D5B676" d="M2 7 L60 6.1 L62 7 L60 7.9 Z M142 7 L84 6.1 L82 7 L84 7.9 Z"/><path fill="#D5B676" d="M72 0 L73.6 5.4 L79 7 L73.6 8.6 L72 14 L70.4 8.6 L65 7 L70.4 5.4 Z"/></svg>
     </a>
-    <a class="pow-open" href="https://www.sjgmedia.au/proof-of-work.html">
-      <span class="pow-kicker">Proof of work</span>
-      <span class="pow-title">Long Haul Notes</span>
-      <span class="pow-go">Open the record</span>
-    </a>
+    <div class="nav-side right">
+      <a class="nav-link" href="games.html">Games</a>
+      <button class="menu-btn" id="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span class="menu-text" aria-hidden="true">Menu</span><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round"/></svg>
+      </button>
     </div>
-    <p class="note">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
-    <p>In testing – not available yet.</p>
-  </section>
-
-  <section id="redpen">
-    <h2>RedPen Pro</h2>
-    <p>RedPen Pro: coming soon.</p>
-  </section>
-
-  <section id="ac-motors">
-    <h2>AC Motors Showcase</h2>
-    <p>An interactive training look at a TECO Te3 11 kW, 415 V AC motor, made by SJG AI. No sign-up and no download.</p>
-    <article class="game-card">
-      <a class="game-card-link" href="ac-motors.html">
-        <p class="mobile-note"><strong>Not yet built for mobile.</strong> Best viewed on a PC in Chrome.</p>
-        <img src="ac-motors-thumb.jpg" width="1280" height="720" alt="Cutaway of a TECO Te3 motor in the AC Motors Showcase, with the starter and isolator beside it." loading="lazy">
-        <div class="game-card-body">
-          <h3>AC Motors Showcase</h3>
-          <p class="game-card-line">The user can turn the motor, start it, and step through how a 415 V supply makes it run.</p>
-          <span class="play-free">See it</span>
+  </div>
+  <nav class="site-menu" id="site-menu" aria-label="Site menu" hidden>
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="apps.html">Apps<span class="sub">Long Haul Notes · RedPen Pro</span></a></li>
+      <li><a href="training.html">Training</a></li>
+      <li><a href="ac-motors.html">AC Motors Showcase</a></li>
+      <li><a href="games.html">Games</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <section class="home-hero">
+      <h1 class="display">Apps and training, made in Australia.</h1>
+    </section>
+    <div class="panels">
+      <div class="panel-card">
+        <a class="photo-link truck" href="apps.html">
+          <img src="assets/WEB-TRUCK-01.jpg" width="1200" height="896" alt="View from the driver's seat of a right-hand-drive white Mack prime mover with blue pinstripes on the long bonnet, on an outback highway at sunset.">
+          <span class="photo-label"><span>Apps</span><span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </a>
+        <div class="sublinks">
+          <a href="apps.html#long-haul-notes">Long Haul Notes (in testing)</a>
+          <a href="apps.html#redpen-pro">RedPen Pro (coming soon)</a>
         </div>
-      </a>
-    </article>
-    <p>Preview. Not for construction.</p>
-  </section>
-
-  <section id="game">
-    <h2>A free game</h2>
-    <p>Pauline's Canberra Run is a free satirical browser game. No sign-up and no download.</p>
-    <article class="game-card">
-      <a class="game-card-link" href="https://pauline-canberra-run.pages.dev" target="_blank" rel="noopener noreferrer">
-        <img src="ph-scene-clean-web.jpg" width="1280" height="720" alt="Pauline standing in front of Parliament House." loading="lazy">
-        <div class="game-card-body">
-          <h3>Pauline's Canberra Run</h3>
-          <span class="play-free">Play free</span>
+      </div>
+      <div class="panel-card">
+        <a class="photo-link" href="training.html">
+          <img src="assets/WEB-STATOR-01.jpg" width="512" height="279" alt="Close-up of the copper windings inside an electric motor stator.">
+          <span class="photo-label"><span>Training</span><span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </a>
+        <div class="sublinks">
+          <a href="ac-motors.html">AC Motors Showcase</a>
         </div>
-      </a>
-    </article>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Email <a href="mailto:ray.harper@sjgai.com.au">ray.harper@sjgai.com.au</a></p>
-    <p>Sloane Kane (assistant): <a href="mailto:sloane.kane@sjgmedia.au">sloane.kane@sjgmedia.au</a></p>
-  </section>
+      </div>
+    </div>
+  </div>
 </main>
-
-<footer>
-  <p><strong>SJG AI PTY LTD</strong>, ACN 703 594 138</p>
-  <p>This website is run by SJG AI PTY LTD, ACN 703 594 138.</p>
-  <p>&copy; 2026 SJG AI PTY LTD</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="Footer">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="apps.html">Apps</a></li>
+        <li><a href="training.html">Training</a></li>
+        <li><a href="ac-motors.html">AC Motors Showcase</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="legal">
+      <p><strong>SJG AI PTY LTD</strong>, ACN 703 594 138</p>
+      <p>This website is run by SJG AI PTY LTD, ACN 703 594 138. Long Haul Notes and RedPen Pro are SJG Media products.</p>
+      <p>&copy; 2026 SJG AI PTY LTD</p>
+    </div>
+  </div>
 </footer>
+<script src="js/site.js" defer></script>
 </body>
 </html>
