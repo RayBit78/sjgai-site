@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Akasha Proof of Work | SJG AI</title>
+<meta name="description" content="Akasha Proof of Work is a draft counted record of the Akasha Kamui films, restyled for SJG AI. Preview only.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath fill='none' stroke='%23b8975a' stroke-width='1.75' stroke-linecap='round' d='M21.2 9.4C20 7.8 18.1 6.9 15.6 6.9 12.2 6.9 9.8 8.8 9.8 11.4c0 5 11.8 3.1 11.8 8.8 0 3.1-2.7 5.4-6.7 5.4-2.9 0-5.3-1.2-6.6-3.3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 class="wordmark"><a class="wordmark-link" href="index.html">SJG AI</a></h1>
+  <hr class="wordmark-rule">
+  <p class="tag">AI tools, apps and software for trades and business.</p>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Apps</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="akasha-proof-of-work">
+    <h2>Akasha Proof of Work</h2>
+    <p class="one-liner">A counted record of the Akasha Kamui films: human direction, and AI craft.</p>
+    <div class="preview-actions">
+      <a class="btn" href="akasha-proof-of-work/">Open the record</a>
+    </div>
+    <p>SJG AI prepared this draft record. Every figure was counted from the project files on 25 October 2026. The page sets out what the models generated, what was decided, and what was built in the edit. The user can open the record and read each counted figure. No sign-up and no download.</p>
+    <figure class="shot shot-wide">
+      <img src="akasha-proof-of-work-thumb.jpg" width="1280" height="720" alt="Akasha Sanctuary in spring, an artist's impression used on the Akasha Proof of Work record.">
+      <figcaption>Akasha Sanctuary, spring. Artist's impression.</figcaption>
+    </figure>
+    <p class="note">Draft preview only. Not live on sjgai.com.au. Figures marked TBC are not countable from files yet. Figures marked + are minimums.</p>
+    <div class="preview-frame" id="previewFrame">
+      <button type="button" class="preview-poster" id="previewPoster">
+        <img src="akasha-proof-of-work-thumb.jpg" width="1280" height="720" alt="Akasha Sanctuary in spring, an artist's impression used on the Akasha Proof of Work record.">
+      </button>
+      <iframe data-src="akasha-proof-of-work/" title="Akasha Proof of Work draft record" loading="lazy"></iframe>
+    </div>
+    <p>The frame above is the draft record. Open the record shows the same page on its own.</p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>SJG AI PTY LTD</strong>, ACN 703 594 138</p>
+  <p>This website is run by SJG AI PTY LTD, ACN 703 594 138. Long Haul Notes and RedPen Pro are SJG Media products.</p>
+  <p>&copy; 2026 SJG AI PTY LTD</p>
+</footer>
+<script>
+(function(){
+  var frame=document.getElementById('previewFrame');
+  var poster=document.getElementById('previewPoster');
+  var iframe=frame.querySelector('iframe');
+  var started=false;
+  function start(){
+    if(started) return;
+    started=true;
+    iframe.addEventListener('load', function(){ frame.classList.add('is-live'); });
+    iframe.src=iframe.getAttribute('data-src');
+  }
+  poster.addEventListener('click', start);
+  function arm(){
+    if(!('IntersectionObserver' in window)){ start(); return; }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ start(); io.disconnect(); } });
+    }, {rootMargin:'160px'});
+    io.observe(frame);
+  }
+  requestAnimationFrame(function(){ requestAnimationFrame(arm); });
+})();
+</script>
+</body>
+</html>
