@@ -1,13 +1,13 @@
 /* SJG AI website rebuild · SJGWEB · shared styles
-   Brand: logo 1D, deep teal #004C50, champagne gold #D5B676, soft ivory #FAF8F0.
-   Gold is used for accents only on ivory (never for readable text); teal carries text and focus. */
+   Brand: logo 1D, deep teal #004C50, champagne gold #D5B676, pearl white #F5F4F0 (was soft ivory #FAF8F0 until 20 Dec 2026).
+   Gold is used for accents only on pearl white (never for readable text); teal carries text and focus. */
 
 :root {
   --teal: #004C50;
   --teal-dark: #003437;
   --gold: #D5B676;
-  --ivory: #FAF8F0;
-  --ivory-2: #F2EFE4;
+  --ivory: #F5F4F0;   /* pearl white */
+  --ivory-2: #EBEAE6;
   --charcoal: #1C1C1C;
   --muted: #3F4849;
   --rule: #BFC8C9;
