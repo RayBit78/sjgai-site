@@ -338,12 +338,411 @@ body.scOn.workshop #moveHint.out{opacity:0;visibility:hidden;transform:translate
 /* Build 25: on a short laptop screen (1366x768) the info panel stops clear of the bottom bar and scrolls inside itself */
 body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
 </style>
+<style id="sjg-theme">
+/* ===== ENG-EMT-001 training preview. SJG AI Deep Teal theme and lesson shell.
+   Additive: Build 25 rules, IDs and scripts above are unchanged. This block only restyles and repositions.
+   Colours: deep teal #004C50, champagne gold #D5B676, pearl white #F5F4F0, charcoal #1C1C1C (DESIGN.md). No outside links or web fonts. ===== */
+:root{--sjgTeal:#004C50;--sjgTealDk:#003A3D;--sjgGold:#D5B676;--sjgIvory:#F5F4F0;--sjgPaper:#EBEAE6;--sjgChar:#1C1C1C;--sjgMuted:#3F4B4C;--sjgRule:#D3D1CB;--sjgTbc:#8A4B00;
+  --sjgSerif:"Cormorant Garamond","Cormorant",Garamond,"EB Garamond","Iowan Old Style",Georgia,serif;
+  --sjgSans:"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --sjgH:92px}
+body.sjgCompact{--sjgH:68px}
+html,body{font-family:var(--sjgSans)}
+body.scOn.classroom{background:var(--sjgPaper)}
+
+/* ---------- header (SJG-SHELL-HEAD-01) ---------- */
+#sjgHead{position:fixed;left:0;right:0;top:0;z-index:8;min-height:92px;background:var(--sjgIvory);color:var(--sjgChar);border-bottom:1px solid var(--sjgRule);
+  display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;column-gap:16px;padding:0 16px;box-shadow:0 1px 0 rgba(213,182,118,.55)}
+#sjgHead::before{content:"";order:5;flex:0 0 100%;height:0}
+#sjgHead .sjgLogo{order:1;height:48px}
+#sjgHead .sjgTitle{order:2}
+#sjgHead .sjgBannerSlot{order:3;flex:1 1 0}
+#sjgHead .sjgTools{order:4}
+#sjgHead nav{order:6;flex:1 1 0;height:44px}
+#sjgHead .sjgMarket{order:7;flex:0 0 auto}
+body.sjgCompact #sjgHead::before{display:none}
+body.sjgCompact #sjgHead{min-height:0}
+body.sjgCompact #sjgHead .sjgLogo,body.sjgCompact #sjgHead nav{height:auto}
+@media (max-width:1300px){#sjgHead .sjgTitle{font-size:20px}}
+#sjgHead .sjgLogo{display:flex;align-items:center}
+#sjgHead .sjgLogo svg{display:block;width:96px;height:40px}
+#sjgHead .sjgTitle{margin:0;padding-left:16px;border-left:1px solid var(--sjgRule);font:600 23px/1.1 var(--sjgSerif);color:var(--sjgTeal);white-space:nowrap}
+#sjgHead .sjgBannerSlot{display:flex;align-items:center;justify-content:flex-end;min-width:0}
+#sjgHead #scBanner{position:static;z-index:auto;background:#5a1010;color:#fff;border-radius:4px;padding:4px 10px;font:700 12.5px/1.25 var(--sjgSans);letter-spacing:.02em;text-align:left;max-width:100%}
+#sjgHead .sjgTools{display:flex;align-items:center;gap:8px}
+#sjgHead nav{display:flex;align-items:center;min-width:0}
+#sjgHead nav ol{list-style:none;margin:0;padding:0;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:thin}
+#sjgHead nav a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 10px 4px 6px;border-radius:4px;color:var(--sjgTeal);text-decoration:none;font:600 15px/1.2 var(--sjgSans);white-space:nowrap;border:1px solid transparent;position:relative}
+#sjgHead nav a .num{display:inline-grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--sjgTeal);border-radius:4px;font:700 13px/1 var(--sjgSans);font-variant-numeric:tabular-nums}
+#sjgHead nav a .ttl{display:none}
+#sjgHead nav a[aria-current="page"] .ttl{display:inline}
+#sjgHead nav a[aria-current="page"]{background:#ECE6D3;border-color:var(--sjgRule);box-shadow:inset 0 -3px 0 var(--sjgGold)}
+#sjgHead nav a[aria-current="page"] .num{background:var(--sjgTeal);color:var(--sjgIvory)}
+#sjgHead nav a:hover{background:#F0EBDD}
+#sjgHead nav a:hover .ttl,#sjgHead nav a:focus-visible .ttl{display:inline}
+@media (min-width:2050px){#sjgHead nav a .ttl{display:inline}}
+#sjgHead .sjgMarket{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-size:14px;white-space:nowrap}
+#sjgHead .sjgMarket .lbl{color:var(--sjgMuted);font-weight:600}
+#sjgHead .sjgMarket .seg{display:inline-flex;border:1px solid var(--sjgTeal);border-radius:4px;overflow:hidden}
+#sjgHead .sjgMarket .seg button{font:600 14px/1 var(--sjgSans);color:var(--sjgTeal);background:var(--sjgIvory);border:0;padding:7px 10px;min-height:32px;cursor:pointer}
+#sjgHead .sjgMarket .seg button+button{border-left:1px solid var(--sjgTeal)}
+#sjgHead .sjgMarket .seg button[aria-pressed="true"]{background:var(--sjgTeal);color:var(--sjgIvory);box-shadow:inset 0 -3px 0 var(--sjgGold)}
+#sjgHead .sjgMarket #sjgStdNote{color:var(--sjgTeal);font-weight:600}
+#sjgHead .sjgMarket #sjgStdNote .tbc{color:var(--sjgTbc);font-weight:700}
+#sjgHead .sjgMarket .sjgMixNote{color:var(--sjgTbc);font-weight:600;font-size:13px}
+body.sjgCompact #sjgHead .sjgMarket .sjgMixNote{font-size:11.5px}
+.sjgBtn,#sjgHead #scWhite{font:600 14px/1 var(--sjgSans);color:var(--sjgTeal);background:var(--sjgIvory);border:1px solid var(--sjgTeal);border-radius:4px;padding:8px 12px;min-height:34px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sjgBtn:hover,#sjgHead #scWhite:hover{background:#EEE9DA}
+.sjgBtn.pri{background:var(--sjgTeal);color:var(--sjgIvory)}
+.sjgBtn[hidden],#sjgHead [hidden]{display:none!important}
+.sjgBtn.pri:hover{background:var(--sjgTealDk)}
+#sjgHead #scWhite{position:static;z-index:auto;display:none}
+body.scOn.workshop #sjgHead #scWhite{display:inline-flex}
+#sjgHead #scWhite.on{background:var(--sjgTeal);color:var(--sjgIvory);border-color:var(--sjgTeal)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#sjgSkip{position:fixed;left:8px;top:-60px;z-index:30;background:var(--sjgTeal);color:var(--sjgIvory);border:2px solid var(--sjgGold);border-radius:4px;padding:8px 14px;font:600 15px var(--sjgSans);cursor:pointer}
+#sjgSkip:focus{top:8px}
+#sjgHead a:focus-visible,#sjgHead button:focus-visible,.sjgBtn:focus-visible,#sjgSkip:focus-visible,.sjgDlg :focus-visible,#sjgLaunch :focus-visible{outline:3px solid var(--sjgTeal);outline-offset:2px;box-shadow:0 0 0 5px var(--sjgGold)}
+/* compact: narrow or short window, including small website frames */
+body.sjgCompact #sjgHead{display:flex;flex-wrap:wrap;align-items:center;height:auto;column-gap:8px;row-gap:4px;padding:4px 10px 6px}
+body.sjgCompact #sjgHead nav{flex:1 1 auto;order:2}
+body.sjgCompact #sjgHead .sjgLogo{order:1}
+body.sjgCompact #sjgHead .sjgTools{order:3;margin-left:auto}
+body.sjgCompact #sjgHead .sjgBannerSlot{order:4;flex:1 1 auto}
+body.sjgCompact #sjgHead .sjgMarket{order:5;flex:0 1 auto;margin-left:auto;flex-wrap:wrap}
+body.sjgCompact #sjgHead .sjgTitle{display:none}
+body.sjgCompact #sjgHead .sjgLogo svg{width:68px;height:30px}
+body.sjgCompact #sjgHead nav a{padding:2px 3px;min-height:32px;gap:6px}
+body.sjgCompact #sjgHead nav ol{gap:2px}
+body.sjgCompact #sjgHead nav a .ttl{display:none!important}
+body.sjgCompact #sjgHead .sjgBannerSlot{justify-content:flex-start}
+body.sjgCompact #sjgHead #scBanner{font-size:11.5px;padding:2px 8px}
+body.sjgCompact #sjgHead .sjgMarket{font-size:12px}
+body.sjgCompact #sjgHead .sjgMarket .lbl{display:none}
+body.sjgCompact #sjgHead #sjgStdBtn{padding:2px 7px;min-height:24px;font-size:12px}
+body.sjgCompact #sjgHead .sjgMarket .seg button{padding:3px 7px;min-height:24px;font-size:12px}
+body.sjgCompact #sjgHead .sjgBtn,body.sjgCompact #sjgHead #scWhite{padding:5px 8px;min-height:30px;font-size:13px}
+body.sjgCompact #sjgHead .sjgTools .wide{display:none}
+@media (max-width:560px){body.sjgCompact #sjgHead .sjgMarket #sjgStdNote{display:none}}
+@media (max-width:820px){body.sjgCompact #sjgHead #scWhite{display:none!important}}
+body.sjgCompact #scNav{gap:6px;padding:6px 8px}
+body.sjgCompact #scNav button{padding:5px 8px!important;font-size:13px;white-space:nowrap;min-height:32px}
+body.sjgCompact #scNav .note{font-size:11px;line-height:1.25}
+body.sjgCompact #sc h2,body.sjgCompact.scOn.workshop #sc h2{font-size:20px}
+body.sjgCompact #sc{font-size:15px}
+body.sjgCompact #scNav{flex-wrap:wrap;row-gap:4px;justify-content:center}
+body.sjgCompact #scNav .note{order:-1;flex:1 1 100%;min-width:0}
+@media (max-width:820px){body.sjgCompact #scNav .zoomGrp{display:none}}
+
+/* ---------- small-frame launch card (SJG-SHELL-LAUNCH-01) ---------- */
+#sjgLaunch{position:fixed;left:50%;top:calc(var(--sjgH) + 12px);transform:translateX(-50%);z-index:12;width:min(440px,calc(100% - 24px));background:var(--sjgIvory);color:var(--sjgChar);border:1px solid var(--sjgTeal);border-top:3px solid var(--sjgGold);border-radius:4px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:15px;line-height:1.4}
+#sjgLaunch[hidden]{display:none}
+#sjgLaunch h2{margin:0 0 4px;font:600 20px/1.15 var(--sjgSerif);color:var(--sjgTeal)}
+#sjgLaunch p{margin:0 0 10px}
+#sjgLaunch .row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- dialogs: standards and help (SJG-SHELL-STD-01, SJG-SHELL-HELP-01) ---------- */
+.sjgDlg{max-width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;padding:0;border:1px solid var(--sjgTeal);border-top:3px solid var(--sjgGold);border-radius:4px;background:var(--sjgIvory);color:var(--sjgChar);font:16px/1.5 var(--sjgSans)}
+.sjgDlg::backdrop{background:rgba(0,30,32,.55)}
+.sjgDlg .in{padding:18px 22px 20px}
+.sjgDlg h2{margin:0 60px 6px 0;font:600 26px/1.15 var(--sjgSerif);color:var(--sjgTeal)}
+.sjgDlg h3{margin:16px 0 4px;font:700 15px/1.3 var(--sjgSans);color:var(--sjgTeal);letter-spacing:.02em}
+.sjgDlg p,.sjgDlg li{margin:4px 0}
+.sjgDlg ul{margin:4px 0;padding-left:20px}
+.sjgDlg section{border:1px solid var(--sjgRule);border-left:4px solid var(--sjgTeal);border-radius:4px;padding:6px 14px 10px;margin:12px 0;background:#FFFEFA}
+.sjgDlg section.cur{border-left-color:var(--sjgGold);box-shadow:0 0 0 1px var(--sjgGold)}
+.sjgDlg .tbc{color:var(--sjgTbc);font-weight:700}
+.sjgDlg .x{position:absolute;right:14px;top:14px}
+.sjgDlg kbd{font:600 13px/1 var(--sjgSans);border:1px solid var(--sjgRule);border-bottom-width:2px;border-radius:3px;padding:2px 6px;background:#fff;color:var(--sjgTeal)}
+.sjgDlg dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:6px 0}
+.sjgDlg dt{white-space:nowrap}.sjgDlg dd{margin:0}
+.sjgDlg .small{font-size:14px;color:var(--sjgMuted)}
+
+/* ---------- reposition Build 25 overlays below the header ---------- */
+#sc{top:calc(var(--sjgH) + 8px);max-height:calc(100vh - var(--sjgH) - 80px)}
+body.scOn.workshop #sc{max-height:calc(100vh - var(--sjgH) - 92px)}
+body.scOn.classroom #sc{top:calc(var(--sjgH) + 10px);bottom:74px}
+#curves{top:calc(var(--sjgH) + 8px)}
+#cvShow,#scShowTab,#partDet,#tBench{top:calc(var(--sjgH) + 8px)}
+#tBench{max-height:calc(100vh - var(--sjgH) - 80px)}
+@media(max-width:760px){
+ #sc{top:auto}
+ body.scOn.classroom #sc{top:calc(var(--sjgH) + 6px);bottom:64px}
+}
+
+/* ---------- information panels on pearl white (workshop pages 4 to 6) ---------- */
+body.scOn.workshop #sc,#curves,#partDet,#partBub,#stripBar,#tBench,body.scOn.workshop #scShowTab{background:var(--sjgIvory);color:var(--sjgChar);border:1px solid var(--sjgRule);border-radius:4px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
+#partDet{border-top:3px solid var(--sjgGold)}
+body.scOn #sc{font-size:16px;line-height:1.5}
+body.scOn #sc h2,body.scOn.classroom #sc h2{font:600 26px/1.15 var(--sjgSerif);color:var(--sjgTeal);letter-spacing:0}
+body.scOn.workshop #sc h2{font-size:24px}
+body.scOn #scSectionLabel,body.scOn.classroom #scSectionLabel,body.scOn.workshop #scSectionLabel{color:#6B5A2E;font:700 12px/1.2 var(--sjgSans);letter-spacing:.14em}
+body.scOn #sc .hd,body.scOn.classroom #sc .hd{border-bottom:1px solid var(--sjgRule)}
+body.scOn #sc p,body.scOn.classroom #sc p{color:var(--sjgChar)}
+body.scOn #sc p.warn{color:#fff;font-weight:600}
+body.scOn #sc small,body.scOn.classroom #sc small,#pushWrap small{color:var(--sjgMuted);font-size:14px}
+body.scOn #sc .src{color:var(--sjgMuted)}
+body.scOn #sc .tbc,#scNav .tbc,#pushWrap .tbc,body.scOn #sc small.tbc,#tBench small.tbc{color:var(--sjgTbc);font-weight:700}
+body.scOn #sc [style*="color:#9a9a9a"]{color:var(--sjgMuted)!important;font-size:14px!important;font-weight:600}
+body.scOn #sc .ctrls label,#pushWrap .ctrls{color:var(--sjgMuted)}
+body.scOn #sc p.hint{color:var(--sjgTeal);font-weight:600}
+body.scOn #sc p.now,#pushWrap p.now{background:#fff;border:1px solid var(--sjgRule);color:var(--sjgChar)}
+#pushWrap p.now b{color:var(--sjgTeal)}
+body.scOn #sc p.big{color:var(--sjgChar)}
+body.scOn #sc p.safe{background:#FFF3D6;border:1px solid #C98A1B;border-left:5px solid #B26B00;color:#4A2E00;font-weight:600;padding:6px 10px}
+body.scOn #sc .readout,body.scOn.classroom #sc .readout{background:#fff;border:1px solid var(--sjgRule);color:var(--sjgMuted);border-radius:4px}
+body.scOn #sc .readout b,body.scOn.classroom #sc .readout b{color:var(--sjgTeal);font-variant-numeric:tabular-nums}
+body.scOn #sc details,body.scOn.classroom #sc details,#pushWrap details,#p4dol details,#tCard details{background:#F3EFE2;border:1px solid var(--sjgRule);border-radius:4px;color:var(--sjgChar)}
+body.scOn #sc details summary,body.scOn.classroom #sc details summary,#pushWrap details summary,#p4dol details summary,body.scOn #sc details.cur summary{color:var(--sjgTeal);font-weight:700}
+body.scOn #sc details.cur p{color:var(--sjgChar);font-size:15px}
+body.scOn #sc .u,body.scOn #sc .readout b.u,body.scOn.classroom #sc .readout b.u{color:#B8231B}
+body.scOn #sc .w,body.scOn #sc .readout b.w,body.scOn.classroom #sc .readout b.w,body.scOn.classroom #sc .w{color:#2A62C9}
+body.scOn #sc .v,body.scOn #sc .readout b.v,body.scOn.classroom #sc .v,body.scOn.classroom #sc .readout b.v{color:#f2f2f2;background:#26343b;border-radius:3px;padding:0 4px}
+body.scOn #sc .legend{color:var(--sjgMuted)}
+body.scOn #sc .legend .lgC,body.scOn #sc .legend .lgM{box-shadow:0 0 0 1px #26343b;background-color:#26343b}
+#pushWrap .k.mag{background:radial-gradient(circle,#fff 0,#fff 40%,rgba(255,255,255,.15) 100%),#26343b}
+#pushWrap{color:var(--sjgChar)}
+#pushWrap h3,#curves .chd{color:var(--sjgTeal)}
+#pushWrap h3{font:600 21px/1.2 var(--sjgSerif)}
+#pushWrap ul.lgd{color:var(--sjgChar)}
+#dolState{color:var(--sjgTeal)}#dolState.warn{color:var(--sjgTbc)}
+#partDet h2,#partBub b{color:var(--sjgTeal);font-family:var(--sjgSerif);font-weight:600}
+#partDet h2{font-size:26px}#partBub b{font-size:20px}
+#partDet h4{color:var(--sjgTeal)}
+#partDet .pdNote,#partBub #pbG{color:var(--sjgTbc)}
+#partBub .pbR>span:first-child{color:var(--sjgMuted);font-weight:600}
+#stripBar b{color:var(--sjgTeal)}
+#tCard{border-top-color:var(--sjgRule)}#tRead{color:var(--sjgTeal)}
+#tTable td{border-bottom-color:var(--sjgRule)}#tTable td.v{color:var(--sjgTeal)}
+#tPrompt{color:var(--sjgTeal)}#tNote{color:var(--sjgTbc)}
+/* classroom panel (pages 1 to 3) */
+body.scOn.classroom #sc{background:#FFFEFA;color:var(--sjgChar);border:1px solid var(--sjgRule);border-top:3px solid var(--sjgGold);border-radius:4px;box-shadow:0 6px 22px rgba(0,60,64,.10)}
+body.scOn.classroom #sc .classroomCue{background:#EEF4F3;border-left:4px solid var(--sjgTeal);border-radius:4px;color:var(--sjgTeal)}
+body.scOn.classroom #sc canvas{border:1px solid #26343b;border-radius:4px}
+
+/* ---------- buttons: Ray's push-in rule kept (raised face, press down, latched buttons stay in) ---------- */
+body.scOn #sc button,body.scOn.classroom #sc button,body.scOn.workshop #sc button,body.scOn #scNav button,body.scOn.classroom #scNav button,#curves button,#cvShow,#stripBar button,#scShowTab,#tBench button,#pbMore,#pdX,#pbX{
+  font-family:var(--sjgSans);font-weight:600;color:var(--sjgTeal);background:var(--sjgIvory);border:1px solid var(--sjgTeal);border-radius:4px;box-shadow:0 3px 0 var(--sjgTealDk);transform:none}
+body.scOn #sc button:active,body.scOn #sc button.pressed,body.scOn #scNav button:active,body.scOn #scNav button.pressed,#curves button:active,#curves button.pressed,#cvShow:active,#cvShow.pressed,#stripBar button:active,#stripBar button.pressed,#scShowTab:active,#tBench button:active,#pbMore:active,#pdX:active{
+  transform:translateY(3px);background:#ECE6D3;box-shadow:0 0 0 var(--sjgTealDk)}
+body.scOn #sc button.on,body.scOn.classroom #sc button.on,body.scOn #scNav button.on,body.scOn.classroom #scNav .spdGrp button.on,#curves button.on{
+  transform:translateY(2px);background:var(--sjgTeal);color:var(--sjgIvory);border-color:var(--sjgTeal);box-shadow:inset 0 -3px 0 var(--sjgGold),0 1px 0 var(--sjgTealDk)}
+body.scOn #sc button:disabled,body.scOn #scNav button:disabled,body.scOn.classroom #scNav button:disabled,#stripBar button:disabled{opacity:.45;transform:none;color:var(--sjgTeal)}
+body.scOn #sc button.go{background:#12702a;border-color:#0b4f1c;color:#fff;box-shadow:0 3px 0 #0b4f1c}
+body.scOn #sc button.halt{background:#8c1c15;border-color:#5e110c;color:#fff;box-shadow:0 3px 0 #5e110c}
+body.scOn #sc button.go.on,body.scOn #sc button.halt.on{transform:translateY(2px);box-shadow:inset 0 3px 6px rgba(0,0,0,.45),0 0 0 2px var(--sjgGold)}
+#pbX{color:var(--sjgTeal);box-shadow:none}
+body.scOn #sc button:focus-visible,body.scOn #scNav button:focus-visible,body.scOn #sc input:focus-visible,body.scOn #sc select:focus-visible,#scNav input:focus-visible,#curves button:focus-visible,#cvShow:focus-visible,#stripBar button:focus-visible,#scShowTab:focus-visible,#partBub button:focus-visible,#partDet button:focus-visible{outline:3px solid var(--sjgTeal);outline-offset:3px;box-shadow:0 0 0 6px var(--sjgGold)}
+body.scOn #sc select{background:#fff;color:var(--sjgChar);border:1px solid var(--sjgTeal);border-radius:4px}
+body.scOn #sc input[type=range],#scNav input[type=range]{accent-color:var(--sjgTeal)}
+
+/* ---------- bottom bar ---------- */
+body.scOn #scNav,body.scOn.classroom #scNav,body.scOn.workshop #scNav{background:var(--sjgIvory);border-top:1px solid var(--sjgRule);box-shadow:0 -1px 0 rgba(213,182,118,.55);color:var(--sjgChar)}
+body.scOn #scNav .note,body.scOn.classroom #scNav .note,body.scOn.workshop #scNav .note{color:var(--sjgMuted);font-weight:600}
+body.scOn #scNav .lbl,body.scOn.classroom #scNav .lbl{color:var(--sjgMuted)}
+body.scOn #scNav #scLoad{color:var(--sjgChar)}
+#scNav .dots i{background:#D3CCB8}#scNav .dots i.cur{background:var(--sjgTeal);box-shadow:0 0 0 2px var(--sjgGold)}
+body.scOn #scNav #scNext{background:var(--sjgTeal);color:var(--sjgIvory)}
+body.scOn #scNav #scNext:disabled{background:var(--sjgIvory);color:var(--sjgTeal)}
+
+/* ---------- 3D room notes ---------- */
+#moveHint{background:rgba(0,76,80,.92);color:var(--sjgIvory);border-color:var(--sjgGold)}
+#sc3dNote{background:var(--sjgTeal);color:var(--sjgIvory);border:1px solid var(--sjgGold);border-radius:4px}
+
+/* ---------- workshop panels on short laptop screens (1366x768, 1280x800) ----------
+   Panels stop above the real bottom bar (--sjgNavH is measured by script). Page 4: the whole terminal box, L1 L2 L3 and
+   the TECO link note sit above the bar. Page 5 at 75% star: Pause and scrub, then glows, lid and slip view, sit above
+   the bar; the right panel shows the full push sentence and legend. Same content and order, tighter spacing only. */
+:root{--sjgNavH:76px}
+body.scOn.workshop #sc{max-height:calc(100vh - var(--sjgH) - var(--sjgNavH) - 18px)}
+body.scOn.p5 #curves{bottom:calc(var(--sjgNavH) + 8px)}
+body.scOn.workshop #sc .ctrls{margin:6px 0;gap:6px}
+body.scOn.workshop #sc .ctrls button{padding:6px 10px;min-height:36px}
+body.scOn.workshop #sc h2{font-size:22px}
+#sc .page[data-page="4"] #plate{margin:4px 0 2px}
+/* page 4 terminal box: drawing and its source note side by side */
+#tbox4{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;margin:4px 0}
+#tbox4 svg{margin:0;width:auto;height:186px}
+/* L2 is drawn white: a dark backing keeps L1 L2 L3 legible on the pearl white panel (pages 4 and 5) */
+#tbox4 svg,#tbox svg{background:#26343b;border-radius:4px}
+#tbox4>div{grid-column:2;font-size:14px!important;line-height:1.4;color:var(--sjgMuted)!important}
+/* page 5: two readout pairs per row, swap leads on the star/delta row */
+#sc #ro5{grid-template-columns:auto auto auto auto;justify-content:start;gap:1px 10px;font-size:15px;line-height:1.35;padding:5px 10px;margin:6px 0}
+#sc #ro5 b{white-space:nowrap}
+#sc .page[data-page="5"] .ctrls>span[style*="width:12px"]{display:none}
+#sc .page[data-page="5"] [data-ctrls] input[type=range]{width:120px}
+#sc .page[data-page="5"] .legend{font-size:13px}
+/* page 5 right panel: tighter header, view row and legend so the push sentence and legend show in full */
+body.scOn.p5 #curves{padding:6px 10px}
+#curves .chd{margin-bottom:2px}
+body.scOn.p5 #curves .chd button{padding:5px 10px}
+#pushWrap h3{margin:2px 0 4px;font-size:20px}
+#pushWrap .ctrls{margin:4px 0}
+#pushWrap p.now{margin:4px 0;padding:5px 9px}
+#pushWrap ul.lgd{margin:4px 0;gap:2px 10px;font-size:12.5px;line-height:1.3}
+#pushWrap ul.lgd .k{width:14px;height:14px}
+#pushWrap .k.cross::after{font:700 15px/18px Arial;top:-2px}
+#pushWrap .k.dot::after{left:4px;top:4px}
+#sc5p{max-height:calc(100vh - var(--sjgH) - var(--sjgNavH) - 362px);width:auto!important;max-width:100%;margin:0 auto}
+
+/* ---------- tiny website frame (phone): launch-only preview card (SJG-SHELL-LAUNCH-01) ----------
+   The header fills the frame: title, the full draft banner, the standards choice with its TBC note, and Open full window.
+   The simulator is not shown behind it, so nothing overlaps or clips. */
+body.sjgTiny{background:var(--sjgIvory)}
+body.sjgTiny>:not(#sjgHead):not(dialog):not(script):not(style){visibility:hidden!important;pointer-events:none!important}
+body.sjgTiny #sjgHead{position:fixed;inset:0;height:auto;min-height:0;display:flex;flex-flow:row wrap;align-items:center;align-content:center;justify-content:flex-start;column-gap:8px;row-gap:6px;padding:8px 10px;overflow:auto;border:0;box-shadow:none}
+body.sjgTiny #sjgHead::before,body.sjgTiny #sjgHead nav,body.sjgTiny #sjgHelpBtn,body.sjgTiny #sjgHead #scWhite,body.sjgTiny #sjgFs{display:none!important}
+body.sjgTiny #sjgHead .sjgLogo{order:1;height:auto}
+body.sjgTiny #sjgHead .sjgLogo svg{width:60px;height:26px}
+body.sjgTiny #sjgHead .sjgTitle{order:2;display:block;flex:1 1 0;min-width:0;white-space:normal;font-size:17px;line-height:1.1;padding-left:8px}
+body.sjgTiny #sjgHead .sjgBannerSlot{order:3;flex:1 1 100%}
+body.sjgTiny #sjgHead #scBanner{font-size:12px}
+body.sjgTiny #sjgHead .sjgMarket{order:4;flex:1 1 100%;margin:0;justify-content:flex-start;flex-wrap:wrap;row-gap:4px;font-size:12px}
+body.sjgTiny #sjgHead .sjgMarket #sjgStdNote{display:inline}
+body.sjgTiny #sjgHead .sjgTools{order:5;flex:1 1 100%;margin:0}
+body.sjgTiny #sjgHead #sjgFull{justify-content:center;flex:1 1 auto}
+body.sjgTiny #sjgHead{align-content:safe center}
+/* Phone card: Open full window stays on the top row beside the logo, so a longer standards note (IEC) can never push it out of the frame. */
+body.sjgTiny #sjgHead .sjgTitle{display:none}
+body.sjgTiny #sjgHead .sjgTools{order:2;flex:1 1 0;min-width:0}
+body.sjgTiny #sjgHead .sjgMarket{white-space:normal;min-width:0}
+body.sjgTiny #sjgHead .sjgMarket>*{min-width:0;max-width:100%}
+body.sjgTiny #sjgHead .sjgMarket .seg{order:1}
+body.sjgTiny #sjgHead .sjgMarket #sjgStdBtn{order:2}
+body.sjgTiny #sjgHead .sjgMarket #sjgStdNote{order:3;flex:1 1 100%}
+body.sjgTiny #sjgHead .sjgMarket #sjgStdNote,body.sjgTiny #sjgHead .sjgMarket .sjgMixNote{font-size:11.5px;line-height:1.25}
+@media (max-height:170px){
+ body.sjgTiny #sjgHead{row-gap:3px;padding:4px 8px}
+ body.sjgTiny #sjgHead #scBanner{font-size:11px;padding:3px 8px}
+ body.sjgTiny #sjgHead .sjgMarket{row-gap:2px;column-gap:4px;font-size:11px}
+ body.sjgTiny #sjgHead .sjgMarket .seg button,body.sjgTiny #sjgHead .sjgMarket>button{min-height:26px;padding:4px 8px;font-size:12px}
+ body.sjgTiny #sjgHead #sjgFull{min-height:28px}
+}
+@media (max-height:190px){
+ body.sjgTiny #sjgHead{row-gap:4px;padding:6px 8px}
+ body.sjgTiny #sjgHead .sjgTitle{display:none}
+ body.sjgTiny #sjgHead .sjgTools{order:2;flex:1 1 0}
+}
+
+/* ---------- small website frame (e.g. 656x369): usable embedded view, no launch card over it ----------
+   The header keeps Open full window, the draft banner and the standards choice at full size. The lesson panels are drawn
+   at 80% (CSS zoom on the panels only, never on the 3D canvas) and sit between the header and the bottom bar.
+   Offsets are divided by the zoom so they land at the stated screen position. */
+body.sjgFrame{--fz:.8}
+body.sjgFrame.scOn #sc,body.sjgFrame.scOn.classroom #sc,body.sjgFrame.scOn.workshop #sc{zoom:var(--fz);top:calc((var(--sjgH) + 6px) / var(--fz));bottom:calc((var(--sjgNavH) + 6px) / var(--fz));height:auto;max-height:none;margin:0}
+body.sjgFrame.scOn.classroom #sc{left:calc(6px / var(--fz));right:calc(6px / var(--fz));width:auto;max-width:none}
+body.sjgFrame.scOn.workshop #sc{left:calc(6px / var(--fz));right:auto;width:calc(56vw / var(--fz))}
+body.sjgFrame.scOn.p5 #curves{zoom:var(--fz);top:calc((var(--sjgH) + 6px) / var(--fz));bottom:calc((var(--sjgNavH) + 6px) / var(--fz));right:calc(6px / var(--fz));width:calc(42vw / var(--fz))}
+body.sjgFrame #sc5p{max-height:none;width:100%!important}
+body.sjgFrame.scOn.workshop #moveHint{left:78%}
+body.sjgFrame #scNav #scLoad,body.sjgFrame #scNav .spdGrp .lbl{display:none!important}
+</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23184E57'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%235fd36b'/%3E%3C/svg%3E">
-<link rel="preload" as="script" href="three.r128.js?b=20261219_0414">
-<link rel="preload" as="script" href="three-addons.js?b=20261219_0414">
-<link rel="preload" as="script" href="motor-scene.js?b=20261219_0414">
+<link rel="preload" as="script" href="three.r128.js?b=759d974c">
+<link rel="preload" as="script" href="three-addons.js?b=759d974c">
+<link rel="preload" as="script" href="motor-scene.js?b=759d974c">
 </head>
 <body>
+<!-- ===== ENG-EMT-001 rebuild: SJG lesson shell (SJG-SHELL-HEAD-01). Additive markup; Build 25 elements below are unchanged. ===== -->
+<button id="sjgSkip" type="button">Skip to lesson content</button>
+<header id="sjgHead">
+  <span class="sjgLogo" role="img" aria-label="SJG AI">
+    <svg viewBox="0 0 200 84" aria-hidden="true" focusable="false"><text x="100" y="50" text-anchor="middle" font-family="Cormorant Garamond, Cormorant, Garamond, Iowan Old Style, Georgia, serif" font-size="52" font-weight="600" letter-spacing="1"><tspan fill="#004C50">SJG</tspan><tspan fill="#D5B676" dx="12">AI</tspan></text><polygon points="22,70 88,69 88,71" fill="#D5B676"/><polygon points="112,69 178,70 112,71" fill="#D5B676"/><path d="M100 61.5 L102.2 67.8 L108.5 70 L102.2 72.2 L100 78.5 L97.8 72.2 L91.5 70 L97.8 67.8 Z" fill="#D5B676"/></svg>
+  </span>
+  <p class="sjgTitle" id="sjgTitle">Three-Phase Induction Motor SIM</p>
+  <div class="sjgBannerSlot" id="sjgBannerSlot"></div>
+  <div class="sjgTools" id="sjgTools">
+    <button type="button" class="sjgBtn" id="sjgHelpBtn" aria-haspopup="dialog">Help</button>
+    <a class="sjgBtn pri" id="sjgFull" href="./" target="_blank" rel="noopener" hidden>Open full window<span class="visually-hidden"> (opens in a new tab)</span></a>
+    <button type="button" class="sjgBtn" id="sjgFs" hidden>Full screen</button>
+  </div>
+  <nav id="sjgLessons" aria-label="Lessons">
+    <ol>
+      <li><a href="#p1" data-n="1"><span class="num" aria-hidden="true">1</span><span class="ttl">One sine wave</span></a></li>
+      <li><a href="#p2" data-n="2"><span class="num" aria-hidden="true">2</span><span class="ttl">Three-phase supply</span></a></li>
+      <li><a href="#p3" data-n="3"><span class="num" aria-hidden="true">3</span><span class="ttl">The rotating magnetic field</span></a></li>
+      <li><a href="#p4" data-n="4"><span class="num" aria-hidden="true">4</span><span class="ttl">Meet the motor and start it</span></a></li>
+      <li><a href="#p5" data-n="5"><span class="num" aria-hidden="true">5</span><span class="ttl">The motor running</span></a></li>
+      <li><a href="#p6" data-n="6"><span class="num" aria-hidden="true">6</span><span class="ttl">Inside the motor: strip-down</span></a></li>
+    </ol>
+  </nav>
+  <div class="sjgMarket" role="group" aria-labelledby="sjgMktLbl">
+    <span class="lbl" id="sjgMktLbl">Standard</span>
+    <span class="seg"><button type="button" data-m="asnzs" aria-pressed="true">AS/NZS</button><button type="button" data-m="iec" aria-pressed="false">IEC</button></span>
+    <span id="sjgStdNote" aria-live="polite">AS/NZS · reference <span class="tbc">TBC</span></span>
+    <button type="button" class="sjgBtn" id="sjgStdBtn" aria-haspopup="dialog">About standards</button>
+  </div>
+</header>
+<div id="sjgLaunch" role="region" aria-labelledby="sjgLaunchH" hidden>
+  <h2 id="sjgLaunchH">This frame is small</h2>
+  <p>Some lesson panels and controls do not fit here. Open the simulator in a full window to see all six lessons properly.</p>
+  <div class="row"><a class="sjgBtn pri" id="sjgLaunchGo" href="./" target="_blank" rel="noopener">Open full window<span class="visually-hidden"> (opens in a new tab)</span></a><button type="button" class="sjgBtn" id="sjgLaunchStay">Continue in this frame</button></div>
+</div>
+<dialog class="sjgDlg" id="sjgStdDlg" aria-labelledby="sjgStdH">
+  <div class="in">
+    <button type="button" class="sjgBtn x" data-close>Close</button>
+    <h2 id="sjgStdH">Standards for this simulator</h2>
+    <p><b>DRAFT, training preview only.</b> No value in these six lessons has been checked against a standard. The figures come from the motor manufacturer's datasheets and from standard motor theory, as each page says. Choosing AS/NZS or IEC changes only these labels. It changes no value or calculation.</p>
+    <section id="sjgStdAs">
+      <h3>AS/NZS: Australia and New Zealand</h3>
+      <p>Standard: AS/NZS, reference <span class="tbc">TBC</span> for every lesson page.</p>
+      <p>The manufacturer's datasheet figures on pages 4 and 5 carry the marking “AS1359”. The SJG AS/NZS standards register lists AS 1359.101-1997 as superseded by AS 60034.1, and notes that nameplates may still show AS 1359. This has not been checked against the primary text. Applicability to this simulator is <span class="tbc">TBC</span>.</p>
+      <p>Supply tolerance and the standard clause for it: <span class="tbc">TBC</span>.</p>
+    </section>
+    <section id="sjgStdIec">
+      <h3>IEC: international</h3>
+      <p>Standard: IEC, reference <span class="tbc">TBC</span> for every lesson page.</p>
+      <p>The IEC primary texts and editions have not been checked yet (open check C1). No IEC clause, edition or rating is shown in this simulator.</p>
+      <p>The nameplate and datasheet figures on pages 4 and 5 come from the TECO Australia datasheet and carry the AS1359 marking. They are not IEC-labelled values.</p>
+    </section>
+    <section id="sjgStdDiff">
+      <h3>Differences between AS/NZS and IEC</h3>
+      <p>Differences: <span class="tbc">TBC</span>. No difference has been confirmed yet. Any confirmed difference will be listed here on its own, not blended into a value.</p>
+    </section>
+    <p class="small">Open check C1: IEC primary references and outstanding engineering data <span class="tbc">TBC</span>.</p>
+  </div>
+</dialog>
+<dialog class="sjgDlg" id="sjgHelpDlg" aria-labelledby="sjgHelpH">
+  <div class="in">
+    <button type="button" class="sjgBtn x" data-close>Close</button>
+    <h2 id="sjgHelpH">How to use the simulator</h2>
+    <p>Six short lessons. Pick a numbered lesson at the top, or use Back and Next at the bottom.</p>
+    <p>On pages 4 to 6, press and drag the motor to turn it. Scroll or pinch to zoom. Click a part of the motor to see what it is. Hide info gives the motor more room.</p>
+    <h3>Keyboard</h3>
+    <dl>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next page. When a slider has focus, the arrows move the slider.</dd>
+      <dt><kbd>Space</kbd></dt><dd>Play or pause</dd>
+      <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>Step back or forward (page 6: strip-down steps)</dd>
+      <dt><kbd>2</kbd> <kbd>4</kbd> <kbd>6</kbd> <kbd>8</kbd></dt><dd>Number of poles (pages 3, 4 and 5)</dd>
+      <dt><kbd>D</kbd> <kbd>S</kbd> <kbd>X</kbd></dt><dd>Page 4: switch between the nameplate and the start, then Start and Stop</dd>
+      <dt><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></dt><dd>Zoom in, zoom out, reset zoom</dd>
+      <dt><kbd>I</kbd></dt><dd>Hide or show the information window (pages 4 to 6)</dd>
+      <dt><kbd>W</kbd></dt><dd>Dark room or light room (pages 4 to 6)</dd>
+      <dt><kbd>G</kbd> <kbd>L</kbd> <kbd>B</kbd> <kbd>C</kbd></dt><dd>Page 5: glows, terminal box lid, rotor bars or motor curves, hide or show that panel</dd>
+      <dt><kbd>M</kbd></dt><dd>Sound on or off</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close a part note or this window</dd>
+    </dl>
+    <p class="small">DRAFT, not for construction. Values marked <span class="tbc">TBC</span> are not yet confirmed. Animation is slowed so the eye can follow it.</p>
+  </div>
+</dialog>
+<script id="sjg-keyguard">
+// ENG-EMT-001 rebuild (SJG-SHELL-KEYS-01). Registered before the Build 25 key handler (a window capture listener that takes every key while the
+// showcase is open). Keys pressed inside the new SJG header, small-frame card or dialogs stay with those controls; all other keys go to Build 25 unchanged.
+(function(){
+  function inShell(el){ return el&&el.closest&&el.closest('#sjgHead,#sjgLaunch,#sjgSkip,.sjgDlg'); }
+  window.addEventListener('keydown',function(e){
+    var el=e.target; if(!inShell(el)) return;
+    if(el.closest('.sjgDlg')){ e.stopImmediatePropagation(); return; }
+    var nav=el.closest('#sjgLessons');
+    if(nav&&/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)){
+      var a=[].slice.call(nav.querySelectorAll('a')), i=a.indexOf(el); if(i<0) return;
+      var j=e.key==='Home'?0:e.key==='End'?a.length-1:Math.max(0,Math.min(a.length-1,i+(e.key==='ArrowRight'?1:-1)));
+      e.preventDefault(); e.stopImmediatePropagation(); a[j].focus(); return;
+    }
+    if(e.key===' '||e.key==='Enter') e.stopImmediatePropagation();
+  },true);
+})();
+</script>
 <canvas id="c"></canvas>
 <div id="panel">
   <h1>Motor workshop</h1>
@@ -497,7 +896,7 @@ body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
   "_note": "Build 25: default is 4-pole, 1500 rpm (Ray's ruling 17 Dec 2026, fix brief item 2)."
  },
  "UI-BANNER-01": {
-  "text": "DRAFT – NOT FOR CONSTRUCTION · SJG PRIVATE · Ray to sign · All values TBC"
+  "text": "DRAFT – NOT FOR CONSTRUCTION · TRAINING PREVIEW · All values TBC"
  },
  "UI-SOURCE-01": {
   "text": "",
@@ -1466,6 +1865,7 @@ body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
   "torque_note": "Torque shape between start and full load is illustrative: a smooth curve through the datasheet starting torque, breakdown torque and full-load point.",
   "stand_x": 0.78,
   "stand_z": -0.55,
+  "stand_y": -0.1,
   "stand_note": "On page 4 the workshop wall starter is shown on a stand beside the motor so it can be seen and clicked. Position is for the picture only."
  },
  "SIM-STARTCUR-01": {
@@ -2073,11 +2473,11 @@ body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
  },
  "UI-WHITEROOM-01": {
   "_note": "Build 20 (Ray 17 Dec 2026): button top right turns the workshop room white (pages 4 on). Colours are for the picture only. Glow bloom is off while white.",
-  "off": "White room",
+  "off": "Light room",
   "on": "Dark room",
-  "tip": "Switch the workshop between a dark room and a white room (W)",
-  "bg": "#eef1f3",
-  "grid": "#c3ccd3"
+  "tip": "Switch the workshop between a dark room and a light room (W)",
+  "bg": "#F5F4F0",
+  "grid": "#D0CEC8"
  },
  "UI-LOAD3D-01": {
   "_note": "Build 21 (Ray 17 Dec 2026, website speed work): pages 1 to 3 show at once and the 3D motor loads in the background. This note shows until it is ready.",
@@ -2347,7 +2747,7 @@ body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
 
   // ---------- sound ----------
   let actx=null, muted=false;
-  function click(){ if(muted) return; window.__scClicks=(window.__scClicks||0)+1; try{
+  function click(){ if(muted||document.body.classList.contains('sjgTiny')) return; window.__scClicks=(window.__scClicks||0)+1; try{
     const C=DATA['AUDIO-CLICK-01'];
     actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume();
     const o=actx.createOscillator(), g=actx.createGain();
@@ -2373,7 +2773,7 @@ body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
   }
   function humSet(on,m,o){
     const S=DATA['AUDIO-HUM-01'];
-    if(muted||!on){ if(hum&&humOn){ hum.out.gain.setTargetAtTime(0,actx.currentTime,S.fade_s/3); } humOn=false; return; }
+    if(muted||!on||document.body.classList.contains('sjgTiny')){ if(hum&&humOn){ hum.out.gain.setTargetAtTime(0,actx.currentTime,S.fade_s/3); } humOn=false; return; }
     try{ hum=hum||humBuild(); if(actx.state==='suspended') actx.resume(); }catch(e){ return; }
     const now=actx.currentTime, k=S.fade_s/3, sp=o.n/3000, iF=Math.min(1,o.I/m.flc_a);
     const gm=(S.gain_mains_min+(S.gain_mains_max-S.gain_mains_min)*iF)*(o.stall?S.stall_gain:1);
@@ -2455,8 +2855,11 @@ body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
   // line current against slip: fixed at datasheet locked-rotor current (slip 1) and datasheet full-load current (full-load slip); shape between is standard theory
   function dolI(m,s){ const i0=I0(m), ilr=m.flc_a*m.lrc_pct/100, a2=Math.sqrt(ilr*ilr-i0*i0), f2=Math.sqrt(m.flc_a*m.flc_a-i0*i0), rr=f2/a2, sf=(m.rpm_sync-m.rpm_fl)/m.rpm_sync;
     const k2=(1-rr*rr)/(rr*rr/(sf*sf)-1), i2=a2*Math.sqrt((k2+1)/(k2/(s*s)+1)); return Math.sqrt(i0*i0+i2*i2); }
-  function dolEnter(){ const s=WS(); if(!s) return; s.wallX(SD.stand_x,SD.stand_z); s.setRunning(false); s.setSpd(0); dol.x=0; dol.sp=0; dol.live=false; dol.t=0; dol.tr=[]; }
-  function dolLeave(){ const s=WS(); if(!s) return; s.wallX(null,null); s.clearEstop(); s.setSpd(1); closeBub(); }
+  // Small website frame (short view under a tall header): the stand sits further back and lower so the starter labels clear the header and the isolator clears the nav. Picture position only.
+  function standPos(s){ const fr=document.body.classList.contains('sjgFrame'); s.wallX(SD.stand_x,fr?-1.2:SD.stand_z,fr?-0.4:SD.stand_y); }
+  window.__scStand=function(){ const s=WS(); if(s&&window.__scStandOn) standPos(s); };
+  function dolEnter(){ const s=WS(); if(!s) return; window.__scStandOn=true; standPos(s); s.setRunning(false); s.setSpd(0); dol.x=0; dol.sp=0; dol.live=false; dol.t=0; dol.tr=[]; }
+  function dolLeave(){ window.__scStandOn=false; const s=WS(); if(!s) return; s.wallX(null,null); s.clearEstop(); s.setSpd(1); closeBub(); }
   function dolStep(dt){ // dt in seconds
     const s=WS(); if(!s) return; const m=M4(), live=s.isLive();
     if(!live){ dol.sp=s.getSpd(); if(dol.sp<=0){ dol.x=0; } }
@@ -2581,6 +2984,10 @@ body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
     if(!pushQ||pTab!=='push') return; const [c,g]=ctx('sc5p'); g.clearRect(0,0,c.width,c.height);
     const {m,q,tr}=pushQ, pp=m.poles/2, dir=rev?-1:1, ride=pView==='ride', NBAR=t('SIM-PUSH-01.bars'), P=(k,v)=>t('SEC-PUSH-01.'+k,v);
     const cx=360, cy=345, Ro=268, Ri=212, Rr=202, Rb=180, s=WS(), TAU=2*Math.PI;
+    // On short screens this canvas is drawn smaller, so its text is drawn larger (pk) to stay at least
+    // as big on screen as at f505628 (388 px wide at 1366x768). maxW shrinks a line only if it would run into its neighbour.
+    const pk=Math.max(1,Math.min(1.7,388/Math.max(1,c.getBoundingClientRect().width||388))), kn=Math.min(pk,1.45);
+    const ft=(str,x,y,col,size,align,base,maxW)=>{ let z=size*pk; if(maxW&&pk>1){ g.font=Math.round(z*1.5)+'px system-ui,Arial'; const w=g.measureText(str).width; if(w>maxW) z*=maxW/w; } text(g,str,x,y,col,z,align,base); };
     // angles are clockwise on screen (viewed from the drive end). Room view uses the same angles as the 3D motor.
     const rot=ride?0:(s?s.getRot():0), fld=ride?dir*slipPh/pp:dir*((s?s.getWt():0)-Math.PI/2)/pp;
     const Bf=a=>Math.cos(pp*(a-fld)), R=window.__scRun, lv=R?R.bLvl:1, rA=R?R.rAmp:0, live=!s||s.isLive();
@@ -2599,7 +3006,7 @@ body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
           if(W<0.02) continue; g.globalAlpha=Math.min(1,W)*lv*0.9; g.fillStyle='rgb('+Math.round(cr/W)+','+Math.round(cg2/W)+','+Math.round(cb/W)+')';
           g.beginPath(); g.arc(cx,cy,Ro-4,j/NW*TAU,(j+1)/NW*TAU+0.004); g.arc(cx,cy,Ri+6,(j+1)/NW*TAU+0.004,j/NW*TAU,true); g.closePath(); g.fill(); }
         g.globalAlpha=1;
-        for(let k=0;k<3;k++) for(let n=0;n<2*pp;n++){ const a=(k*GA+n*Math.PI)/pp; text(g,PHS[k].name,cx+(Ro-28)*Math.cos(a),cy+(Ro-28)*Math.sin(a),'#000',pp>2?12:15,'center','middle'); } }
+        for(let k=0;k<3;k++) for(let n=0;n<2*pp;n++){ const a=(k*GA+n*Math.PI)/pp; ft(PHS[k].name,cx+(Ro-28)*Math.cos(a),cy+(Ro-28)*Math.sin(a),'#000',pp>2?12:15,'center','middle'); } }
       const NSEG=240, reach=a=>Math.pow(Math.abs(Bf(a)),SH2)*lv;
       g.beginPath();
       for(let j=0;j<=NSEG;j++){ const a=j/NSEG*TAU, r=own?Ri+4:Ri+4+(Ro-Ri-8)*reach(a); j?g.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a)):g.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a)); }
@@ -2614,7 +3021,7 @@ body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
       const FC=t('SIM-PUSH-01.field_arrow_colour');
       for(let k=0;k<2*pp;k++){ const a=fld+k*Math.PI/pp, north=k%2===0, ca=Math.cos(a), sa=Math.sin(a), r0=Ro-8, r1=Rr-36;
         if(north) arrow(g,cx+r0*ca,cy+r0*sa,cx+r1*ca,cy+r1*sa,FC,pp>2?4:6,true); else arrow(g,cx+r1*ca,cy+r1*sa,cx+r0*ca,cy+r0*sa,FC,pp>2?4:6,true);
-        const lx=cx+(Ro+20)*ca, ly=cy+(Ro+20)*sa; g.fillStyle='#fff'; g.beginPath(); g.arc(lx,ly,15,0,TAU); g.fill(); text(g,north?P('n'):P('s'),lx,ly+1,'#000',14,'center','middle'); }
+        const nr=15*kn, lx=cx+(Ro+5+nr)*ca, ly=cy+(Ro+5+nr)*sa; g.fillStyle='#fff'; g.beginPath(); g.arc(lx,ly,nr,0,TAU); g.fill(); text(g,north?P('n'):P('s'),lx,ly+1,'#000',14*kn,'center','middle'); }
     }
     // bars: glow, dot or cross, and the push arrow
     const BC=t('GLOW-CURRENT-01.rotor_colour'), AC=t('SIM-PUSH-01.arrow_colour'), br=11;
@@ -2632,17 +3039,22 @@ body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
     { const x=cx+(Rb-66)*Math.cos(rot), y=cy+(Rb-66)*Math.sin(rot); g.fillStyle=t('UI-SLIPVIEW-01.mark_colour'); g.beginPath(); g.arc(x,y,7,0,TAU); g.fill(); g.strokeStyle='#000'; g.lineWidth=1.5; g.stroke(); }
     // headings
     const FCc=t('SIM-PUSH-01.field_arrow_colour');
-    text(g,P('lbl_field',{ns:m.rpm_sync}),14,30,FCc,17);
-    text(g,q.stall?P('lbl_stalled'):P('lbl_rotor',{n:q.n.toFixed(0)}),c.width-14,30,'#fff',17,'right');
-    text(g,P('view_cap'),14,c.height-44,'#9a9a9a',12);
-    text(g,ride?(q.s/100*F<=t('SIM-PUSH-01.ride_real_max_hz')?P('ride_cap'):P('ride_cap_slow',{x:Math.round(1/slow)})):P('room_cap',{x:Math.round(1/slow)})+(slipEasy?P('room_cap_easy',{k:t('UI-SLIPVIEW-01.times')}):''),14,c.height-18,'#9a9a9a',12);
-    text(g,t('NOTE-ILLUS-01.text'),c.width-14,c.height-18,'#ffb347',12,'right');
+    ft(P('lbl_field',{ns:m.rpm_sync}),14,30,FCc,17,'left',undefined,330);
+    ft(q.stall?P('lbl_stalled'):P('lbl_rotor',{n:q.n.toFixed(0)}),c.width-14,30,'#fff',17,'right',undefined,330);
+    const capTxt=ride?(q.s/100*F<=t('SIM-PUSH-01.ride_real_max_hz')?P('ride_cap'):P('ride_cap_slow',{x:Math.round(1/slow)})):P('room_cap',{x:Math.round(1/slow)})+(slipEasy?P('room_cap_easy',{k:t('UI-SLIPVIEW-01.times')}):'');
+    if(pk>1){ const y2=c.height-12, y1=y2-(18*pk+6); // larger text: view and illustrative note share the upper line, view caption alone below
+      ft(P('view_cap'),14,y1,'#9a9a9a',12,'left',undefined,330); ft(t('NOTE-ILLUS-01.text'),c.width-14,y1,'#ffb347',12,'right',undefined,330); ft(capTxt,14,y2,'#9a9a9a',12,'left',undefined,c.width-28);
+    } else {
+      text(g,P('view_cap'),14,c.height-44,'#9a9a9a',12);
+      text(g,capTxt,14,c.height-18,'#9a9a9a',12);
+      text(g,t('NOTE-ILLUS-01.text'),c.width-14,c.height-18,'#ffb347',12,'right');
+    }
     // field direction arrow round the outside
     if(live){ const R2=Ro+44, a0=-Math.PI/2-0.32*dir, a1=-Math.PI/2+0.32*dir; g.strokeStyle=FCc; g.lineWidth=4; g.beginPath(); g.arc(cx,cy,R2,a0,a1,dir<0); g.stroke();
       const hx=cx+R2*Math.cos(a1+0.07*dir), hy=cy+R2*Math.sin(a1+0.07*dir), bx=cx+R2*Math.cos(a1-0.02*dir), by=cy+R2*Math.sin(a1-0.02*dir), nx=Math.cos(a1)*13, ny=Math.sin(a1)*13;
       g.fillStyle=FCc; g.beginPath(); g.moveTo(hx,hy); g.lineTo(bx+nx,by+ny); g.lineTo(bx-nx,by-ny); g.closePath(); g.fill();
-      text(g,P('turns'),cx,cy-R2-12,FCc,12,'center'); }
-    if(q.stall) text(g,'STALLED',cx,cy+70,'#ff6a5e',22,'center','middle');
+      if(pk>1) ft(P('turns'),14,38+18*pk,FCc,12,'left',undefined,230); else text(g,P('turns'),cx,cy-R2-12,FCc,12,'center'); }
+    if(q.stall) ft('STALLED',cx,cy+70,'#ff6a5e',22,'center','middle');
   }
   // ---------- Build 11: page 6 strip-down (SEC-STRIP-01, SIM-MARKUP-01), no isolation procedure ----------
   let sStep=0;
@@ -3247,11 +3659,124 @@ body.scOn.workshop #sc{max-height:calc(100vh - 122px)}
 <!-- Three.js r128 post-processing (bloom) from npm three@0.128.0 examples/js, MIT licence, bundled inline -->
 <!-- three-addons.js is loaded after first paint -->
 <!-- motor-scene.js is loaded after first paint -->
+<script id="sjg-shell">
+// ENG-EMT-001 training preview. SJG lesson shell: header, lesson links, standards labels, help,
+// full-window launch. It only reads Build 25 state (page sections, SJG_DATA titles) and uses the Build 25 #p1-#p6 hash links to change page.
+// It changes no Build 25 value, calculation, text or behaviour.
+(function(){
+  var B=document.body, $=function(id){return document.getElementById(id);};
+  var head=$('sjgHead'); if(!head) return;
+  var data={}; try{ data=JSON.parse($('SJG_DATA').textContent); }catch(e){}
+  function dget(path){ return path.split('.').reduce(function(o,k){ return o&&o[k]; }, data); }
+
+  // Title and lesson names come from SJG_DATA, so the shell always matches Build 25.
+  var title=dget('UI-TITLE-01.text'); if(title) $('sjgTitle').textContent=title;
+  var TITLE_IDS=['SEC-SINE-01','SEC-3PH-01','SEC-FIELD-01','SEC-NAME-01','SEC-RUN-01','SEC-STRIP-01'];
+  var total=+dget('UI-NAV-01.total')||6;
+  var links=[].slice.call(head.querySelectorAll('#sjgLessons a'));
+  links.forEach(function(a,i){
+    var t=dget(TITLE_IDS[i]+'.title'); var name=t?String(t).replace(/^\d+\.\s*/,''):a.querySelector('.ttl').textContent;
+    a.querySelector('.ttl').textContent=name;
+    a.setAttribute('aria-label','Lesson '+(i+1)+' of '+total+': '+name);
+    a.title=(i+1)+'. '+name;
+    // Same as Build 25 Back/Next: change page without adding browser history entries. The Build 25 hashchange listener does the rest.
+    a.addEventListener('click',function(e){ if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return; e.preventDefault(); if(location.hash!==a.getAttribute('href')) location.replace(a.getAttribute('href')); });
+  });
+
+  // Keep the DRAFT banner and the room switch: move the Build 25 elements (same IDs, same handlers) into the header.
+  var ban=$('scBanner'); if(ban) $('sjgBannerSlot').appendChild(ban);
+  var white=$('scWhite'); if(white) $('sjgTools').insertBefore(white,$('sjgTools').firstChild);
+
+  // Current page: watch the Build 25 page sections (Back/Next use replaceState, which fires no hashchange).
+  function curPage(){ var s=document.querySelector('#sc .page.cur'); return s?+s.dataset.page:0; }
+  var lastP=-1;
+  function syncPage(){
+    var p=curPage(); if(p===lastP) return; lastP=p;
+    links.forEach(function(a,i){ if(i+1===p) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    var cur=links[p-1]; if(cur&&cur.scrollIntoView&&head.querySelector('#sjgLessons ol').scrollWidth>head.querySelector('#sjgLessons ol').clientWidth) cur.scrollIntoView({block:'nearest',inline:'nearest'});
+    syncFull();
+  }
+  var sc=$('sc'); if(sc) new MutationObserver(syncPage).observe(sc,{subtree:true,attributes:true,attributeFilter:['class']});
+  window.addEventListener('hashchange',function(){ setTimeout(syncPage,0); });
+  syncPage();
+
+  // Skip link: to the current lesson heading (or Show info when the window is hidden).
+  $('sjgSkip').addEventListener('click',function(){
+    var h=document.querySelector('#sc .page.cur h2'), tab=$('scShowTab');
+    if(h&&h.offsetParent){ h.tabIndex=-1; h.focus(); } else if(tab&&tab.offsetParent){ tab.focus(); }
+  });
+
+  // Standards labels (D6). Display only: switching market changes these labels and nothing else.
+  var mkt='asnzs'; try{ mkt=localStorage.getItem('sjgMarket')==='iec'?'iec':'asnzs'; }catch(e){}
+  var segB=[].slice.call(head.querySelectorAll('.sjgMarket .seg button'));
+  function setMarket(m){
+    mkt=m; segB.forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.m===m)); });
+    $('sjgStdNote').innerHTML=(m==='iec'?'IEC':'AS/NZS')+' · reference <span class="tbc">TBC</span>'+(m==='iec'?'<span class="visually-hidden">.</span> <span class="sjgMixNote">Plate marked AS1359 (Australian)</span>':'');
+    B.dataset.sjgMarket=m;
+    $('sjgStdAs').classList.toggle('cur',m==='asnzs'); $('sjgStdIec').classList.toggle('cur',m==='iec');
+    try{ localStorage.setItem('sjgMarket',m); }catch(e){}
+  }
+  segB.forEach(function(b){ b.addEventListener('click',function(){ setMarket(b.dataset.m); }); });
+  setMarket(mkt);
+
+  // Dialogs (native <dialog>: focus is kept inside, Esc closes, focus returns to the opener).
+  function wireDlg(btnId,dlgId){
+    var btn=$(btnId), dlg=$(dlgId); if(!btn||!dlg) return;
+    btn.addEventListener('click',function(){
+      if(typeof dlg.showModal==='function'){ dlg.showModal(); } else { dlg.setAttribute('open',''); }
+      var f=dlg.querySelector('[data-close]'); if(f) f.focus();
+    });
+    dlg.addEventListener('close',function(){ btn.focus(); });
+    dlg.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click',function(){ if(dlg.close) dlg.close(); else { dlg.removeAttribute('open'); btn.focus(); } }); });
+    dlg.addEventListener('click',function(e){ if(e.target===dlg&&dlg.close) dlg.close(); });
+  }
+  wireDlg('sjgStdBtn','sjgStdDlg'); wireDlg('sjgHelpBtn','sjgHelpDlg');
+
+  // Full window. In a website frame: a link that opens the same lesson in a new tab. On its own: the browser's full screen.
+  var embedded=false; try{ embedded=window.self!==window.top; }catch(e){ embedded=true; }
+  var full=$('sjgFull'), fs=$('sjgFs'), launch=$('sjgLaunch'), go=$('sjgLaunchGo');
+  function selfURL(){ return location.href; }
+  function syncFull(){ var u=selfURL(); if(full) full.href=u; if(go) go.href=u; }
+  if(embedded){ full.hidden=false; }
+  else if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+    fs.hidden=false; fs.classList.add('wide');
+    fs.addEventListener('click',function(){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function(){}); });
+    document.addEventListener('fullscreenchange',function(){ fs.textContent=document.fullscreenElement?'Exit full screen':'Full screen'; });
+  }
+  // No automatic launch card over the lesson. The header link (#sjgFull) is the way out of a frame.
+  $('sjgLaunchStay').addEventListener('click',function(){ launch.hidden=true; var h=$('sjgHelpBtn'); if(h) h.focus(); });
+  go.addEventListener('click',function(){ launch.hidden=true; });
+  var nav=$('scNav'), frameSeen=false;
+  function navH(){ if(nav) B.style.setProperty('--sjgNavH',Math.ceil(nav.getBoundingClientRect().height||76)+'px'); }
+
+  // Compact header for narrow or short windows (website frames, small laptops).
+  function layout(){
+    var compact=innerWidth<1200||innerHeight<620;
+    // Tiny website frame (phone): launch-only preview. Header card with the draft banner, standards and #sjgFull; no simulator behind it.
+    var tiny=embedded&&(innerWidth<560||innerHeight<300);
+    B.classList.toggle('sjgCompact',compact);
+    B.classList.toggle('sjgTiny',tiny);
+    var frame=embedded&&!tiny&&(innerHeight<560||innerWidth<900);
+    B.classList.toggle('sjgFrame',frame);
+    // In a small frame the right-hand rotor bars panel starts hidden (its Show button stays), so the motor can be seen.
+    if(frame&&!frameSeen){ frameSeen=true; B.classList.add('cvHidden'); }
+    if(window.__scStand) window.__scStand();
+    B.style.setProperty('--sjgH',Math.ceil(head.getBoundingClientRect().height)+'px');
+    launch.hidden=true;
+    navH(); syncFull();
+  }
+  window.addEventListener('resize',layout); layout();
+  if(window.ResizeObserver){
+    new ResizeObserver(function(){ B.style.setProperty('--sjgH',Math.ceil(head.getBoundingClientRect().height)+'px'); }).observe(head);
+    if(nav) new ResizeObserver(navH).observe(nav);
+  }
+})();
+</script>
 <script>
 // Web version: fetch and start the 3D files in order after the first paint (same order and signals as the one-file build)
 (function(){ const files=["three.r128.js", "three-addons.js", "motor-scene.js"]; let i=0; const t0=performance.now();
   function next(){ if(i>=files.length){ window.__sc3dReady=true; window.__sc3dMs=Math.round(performance.now()-t0); if(window.__scOn3d) window.__scOn3d(); return; }
-    const sc=document.createElement('script'); sc.src=files[i++]+'?b=20261219_0414'; sc.async=false; sc.onload=()=>setTimeout(next,0); sc.onerror=()=>{ const n=document.getElementById('sc3dNote'); if(n) n.textContent='3D motor could not load. Refresh the page.'; };
+    const sc=document.createElement('script'); sc.src=files[i++]+'?b=759d974c'; sc.async=false; sc.onload=()=>setTimeout(next,0); sc.onerror=()=>{ const n=document.getElementById('sc3dNote'); if(n) n.textContent='3D motor could not load. Refresh the page.'; };
     document.body.appendChild(sc); }
   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(next,80))); })();
 </script>
